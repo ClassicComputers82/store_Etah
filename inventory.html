@@ -142,6 +142,7 @@
             <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="services.html">Services</a>
             <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="about.html">About Us</a>
             <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="contact.html">Contact</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="admin.html">Admin Portal</a>
         </div>
         <div class="flex items-center gap-md">
             <div class="hidden lg:flex items-center bg-surface-container rounded-full px-sm py-xs border border-outline-variant">
@@ -178,7 +179,7 @@
 </section>
 
 <!-- Product Grid -->
-<section class="max-w-[1440px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-xl">
+<section id="inventory-grid-container" class="max-w-[1440px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-xl">
     <!-- Featured Flagship Product: HP EliteBook 840 G5 -->
     <div class="lg:col-span-3 glass-card p-lg rounded-xl mb-lg border-primary-fixed-dim/50 shadow-[0_0_30px_rgba(0,243,255,0.15)] overflow-hidden relative group">
         <div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed px-md py-xs font-label-caps text-label-caps tracking-widest rounded-bl-lg shadow-[0_0_15px_rgba(0,243,255,0.5)]">
@@ -514,9 +515,109 @@
             <h4 class="font-label-caps text-label-caps text-primary mb-base">RESOURCES</h4>
             <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
             <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Partner Portal</a>
-            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Status Board</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="admin.html">Admin Portal</a>
         </div>
     </div>
 </footer>
+
+<!-- Dynamic Client Inventory Loader -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stored = localStorage.getItem("classic_computers_inventory");
+        if (stored) {
+            try {
+                const inventory = JSON.parse(stored);
+                const container = document.getElementById("inventory-grid-container");
+                if (!container || inventory.length === 0) return;
+
+                container.innerHTML = ""; // Clear hardcoded
+
+                // Separate Flagship deal if exists
+                const flagshipIndex = inventory.findIndex(p => p.badge.toLowerCase().includes("flagship") || p.id.includes("flagship"));
+                let flagshipProd = null;
+                let regularProds = inventory;
+
+                if (flagshipIndex !== -1) {
+                    flagshipProd = inventory[flagshipIndex];
+                    regularProds = inventory.filter((_, idx) => idx !== flagshipIndex);
+                }
+
+                // Render Flagship Showcase
+                if (flagshipProd) {
+                    const flagDiv = document.createElement("div");
+                    flagDiv.className = "lg:col-span-3 glass-card p-lg rounded-xl mb-lg border-primary-fixed-dim/50 shadow-[0_0_30px_rgba(0,243,255,0.15)] overflow-hidden relative group"; flagDiv.innerHTML = `
+                        <div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed px-md py-xs font-label-caps text-label-caps tracking-widest rounded-bl-lg shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+                            ${flagshipProd.badge.toUpperCase()}
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+                            <div class="lg:col-span-6 space-y-sm">
+                                <div class="aspect-[16/10] w-full bg-surface-container rounded-lg overflow-hidden border border-white/10 relative group/img">
+                                    <img id="main-flagship-img-dyn" alt="${flagshipProd.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" src="${flagshipProd.image}" onerror="this.src='https://via.placeholder.com/600x400'" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                                    <div class="absolute bottom-sm left-sm bg-black/80 px-sm py-xs rounded border border-primary-fixed-dim/30 backdrop-blur-md font-label-spec text-xs text-primary-fixed-dim">
+                                        ${flagshipProd.name} • ${flagshipProd.category}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 space-y-md">
+                                <div>
+                                    <div class="flex items-center gap-sm mb-xs">
+                                        <span class="px-sm py-xs bg-primary-container/20 text-primary-fixed-dim font-label-spec text-xs rounded border border-primary-fixed-dim/30 uppercase tracking-widest">${flagshipProd.category}</span>
+                                    </div>
+                                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">${flagshipProd.name}</h2>
+                                    <div class="flex items-baseline gap-sm mb-sm">
+                                        <span class="font-headline-lg text-3xl text-primary-fixed-dim font-bold">${flagshipProd.price}</span>
+                                        ${flagshipProd.oldPrice ? `<span class="font-label-spec text-lg text-outline line-through">${flagshipProd.oldPrice}</span>` : ''}
+                                    </div>
+                                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">${flagshipProd.description}</p>
+                                </div>
+                                <div class="p-sm bg-surface-container-low rounded border border-white/5 font-label-spec text-xs text-primary-fixed-dim">
+                                    <span class="text-outline block text-[10px] uppercase">Key Specifications</span>
+                                    ${flagshipProd.specs}
+                                </div>
+                                <div class="pt-sm flex flex-col sm:flex-row gap-md">
+                                    <button onclick="window.location.href='contact.html'" class="flex-1 bg-primary-fixed-dim text-on-primary-fixed py-md font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,243,255,0.5)] rounded text-center font-bold">
+                                        BUY NOW / INQUIRE
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(flagDiv);
+                }
+
+                // Render Regular Products
+                regularProds.forEach(prod => {
+                    const card = document.createElement("div");
+                    card.className = "glass-card p-md flex flex-col h-full group rounded-lg";
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+                            <img alt="${prod.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${prod.image}" onerror="this.src='https://via.placeholder.com/400x300'"/>
+                            <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded">
+                                <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">${prod.badge}</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">${prod.name}</h3>
+                                <span class="font-label-spec text-headline-md text-primary-fixed-dim">${prod.price}</span>
+                            </div>
+                            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">${prod.category}</p>
+                            <div class="space-y-xs mb-lg font-label-spec text-xs text-on-surface-variant">
+                                ${prod.specs}
+                            </div>
+                        </div>
+                        <button onclick="window.location.href='contact.html'" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+                            BUY NOW
+                        </button>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error("Error parsing localStorage inventory:", e);
+            }
+        }
+    });
+</script>
 </body>
 </html>

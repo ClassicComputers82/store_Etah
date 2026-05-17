@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Portal | Classic Computers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#3a494b",
+                        "secondary-container": "#484949",
+                        "outline": "#849495",
+                        "tertiary": "#f6f8ff",
+                        "surface-container": "#1f1f1f",
+                        "primary-container": "#00f3ff",
+                        "tertiary-fixed": "#dde3ed",
+                        "primary-fixed-dim": "#00dce6",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#002022",
+                        "on-tertiary-fixed-variant": "#41474f",
+                        "surface-variant": "#353535",
+                        "primary-fixed": "#6ff6ff",
+                        "tertiary-container": "#d6dce6",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-container": "#006b71",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-on-surface": "#303030",
+                        "tertiary-fixed-dim": "#c1c7d1",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-container-highest": "#353535",
+                        "on-primary-fixed-variant": "#004f53",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-tint": "#00dce6",
+                        "on-tertiary": "#2b3139",
+                        "secondary": "#c6c6c6",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e2e2e2",
+                        "background": "#131313",
+                        "inverse-primary": "#00696f",
+                        "error-container": "#93000a",
+                        "on-secondary": "#2f3131",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "primary": "#e3fdff",
+                        "surface-bright": "#393939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#5a6169",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#161c23",
+                        "surface": "#131313",
+                        "on-primary": "#00373a",
+                        "on-secondary-container": "#b8b8b8",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["Sora"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-md": ["Sora"],
+                        "label-spec": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+        }
+        .glass-card {
+            background: rgba(31, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: all 0.3s ease-out;
+        }
+        .glass-card:hover {
+            border-color: #00dce6;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+        .grid-pattern {
+            background-image: linear-gradient(#010409 1px, transparent 1px), linear-gradient(90deg, #010409 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for table */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a494b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00dce6;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container grid-pattern min-h-screen relative pb-xl">
+
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,243,255,0.15)] transition-all duration-300 ease-out">
+    <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-xs">
+            <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary-fixed-dim hover:opacity-80 transition-opacity flex items-center gap-sm">
+                <span>CLASSIC COMPUTERS</span>
+                <span class="font-label-caps text-xs bg-primary-container text-on-primary-container px-sm py-[2px] rounded border border-primary-container shadow-[0_0_10px_rgba(0,243,255,0.5)]">ADMIN_CORE</span>
+            </a>
+        </div>
+        <div class="hidden md:flex gap-lg items-center">
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="contact.html">Contact</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1" href="admin.html">Admin Portal</a>
+        </div>
+        <div class="flex items-center gap-md">
+            <button onclick="window.location.href='inventory.html'" class="px-md py-sm border border-primary-fixed-dim text-primary-fixed-dim font-label-caps text-label-caps rounded hover:bg-primary-fixed-dim/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all duration-300">
+                Exit Admin
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Main Admin Canvas -->
+<main class="pt-32 max-w-[1440px] mx-auto px-margin-desktop space-y-lg">
+    <!-- Header & System Status -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md glass-card p-lg rounded-xl border-primary-fixed-dim/30 shadow-[0_0_30px_rgba(0,243,255,0.1)]">
+        <div>
+            <div class="flex items-center gap-sm mb-xs">
+                <span class="w-3 h-3 rounded-full bg-primary-fixed-dim animate-pulse shadow-[0_0_10px_#00f3ff]"></span>
+                <span class="font-label-spec text-xs text-primary-fixed-dim uppercase tracking-widest">DATABASE UPLINK SECURE • LOCALSTORAGE ACTIVE</span>
+            </div>
+            <h1 class="font-display-lg text-4xl text-on-surface font-bold uppercase tracking-tight">Inventory Management Console</h1>
+            <p class="font-label-spec text-sm text-outline mt-xs max-w-2xl leading-relaxed">
+                Add, modify, or remove products instantly. Changes are synchronized in real-time across the client showroom via local storage database replication.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+            <button onclick="resetDefault()" class="px-md py-sm bg-surface-container text-error font-label-spec text-xs rounded border border-error/30 hover:bg-error/10 hover:border-error transition-all flex items-center gap-xs shadow-sm">
+                <span class="material-symbols-outlined text-base">restart_alt</span>
+                Reset Default Database
+            </button>
+            <button onclick="exportJSON()" class="px-md py-sm bg-surface-container text-primary-fixed-dim font-label-spec text-xs rounded border border-primary-fixed-dim/30 hover:bg-primary-fixed-dim/10 hover:border-primary-fixed-dim transition-all flex items-center gap-xs shadow-sm">
+                <span class="material-symbols-outlined text-base">download</span>
+                Export JSON Backup
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Overview Widgets -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <div class="glass-card p-md rounded-lg flex items-center justify-between border-white/5">
+            <div>
+                <span class="font-label-caps text-xs text-outline block mb-xs uppercase">Total Products</span>
+                <span id="stat-total" class="font-headline-lg text-3xl text-on-surface font-bold">0</span>
+            </div>
+            <div class="w-12 h-12 rounded-lg bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-2xl">inventory_2</span>
+            </div>
+        </div>
+        <div class="glass-card p-md rounded-lg flex items-center justify-between border-white/5">
+            <div>
+                <span class="font-label-caps text-xs text-outline block mb-xs uppercase">Flagship Deals</span>
+                <span id="stat-flagship" class="font-headline-lg text-3xl text-primary-fixed-dim font-bold">0</span>
+            </div>
+            <div class="w-12 h-12 rounded-lg bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-2xl">star</span>
+            </div>
+        </div>
+        <div class="glass-card p-md rounded-lg flex items-center justify-between border-white/5">
+            <div>
+                <span class="font-label-caps text-xs text-outline block mb-xs uppercase">Categories</span>
+                <span id="stat-categories" class="font-headline-lg text-3xl text-on-surface font-bold">4</span>
+            </div>
+            <div class="w-12 h-12 rounded-lg bg-surface-container text-secondary border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl">category</span>
+            </div>
+        </div>
+        <div class="glass-card p-md rounded-lg flex items-center justify-between border-white/5">
+            <div>
+                <span class="font-label-caps text-xs text-outline block mb-xs uppercase">System Status</span>
+                <span class="font-headline-lg text-xl text-primary-fixed-dim font-bold block mt-xs">ALL NOMINAL</span>
+            </div>
+            <div class="w-12 h-12 rounded-lg bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-2xl">check_circle</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Grid: Add Form (Left) & Product Table (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <!-- Add New Product Form (Col 4) -->
+        <div class="lg:col-span-4 glass-card p-lg rounded-xl border-white/10 space-y-md sticky top-28">
+            <div class="flex items-center gap-sm pb-sm border-b border-outline-variant">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-xl">add_box</span>
+                <h2 class="font-headline-md text-xl text-on-surface font-semibold tracking-tight">Add New Hardware</h2>
+            </div>
+            <form id="add-product-form" onsubmit="addProduct(event)" class="space-y-sm">
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-name">Product Name *</label>
+                    <input id="prod-name" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. HP EliteBook 840 G5 / VALKYRIE-G9" type="text"/>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                    <div>
+                        <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-price">Current Price *</label>
+                        <input id="prod-price" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. ₹23,500 / $1,299" type="text"/>
+                    </div>
+                    <div>
+                        <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-old-price">Old Price (Optional)</label>
+                        <input id="prod-old-price" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. ₹25,500" type="text"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm">
+                    <div>
+                        <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-category">Category *</label>
+                        <select id="prod-category" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm">
+                            <option value="Business Laptops">Business Laptops</option>
+                            <option value="Gaming Laptops">Gaming Laptops</option>
+                            <option value="Student Laptops">Student Laptops</option>
+                            <option value="Creative Laptops">Creative Laptops</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-badge">Stock Badge *</label>
+                        <input id="prod-badge" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" value="In Stock" type="text"/>
+                    </div>
+                </div>
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-image">Image URL / Path *</label>
+                    <input id="prod-image" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. images/hp_elitebook_840_g5_1.jpg or https://..." type="text"/>
+                </div>
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-specs">Key Specs Summary *</label>
+                    <input id="prod-specs" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. i5 8th Gen / 8GB RAM / 256GB SSD" type="text"/>
+                </div>
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-desc">Full Description *</label>
+                    <textarea id="prod-desc" required rows="3" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="Enter detailed description, features, and warranty information..."></textarea>
+                </div>
+                <div class="pt-sm">
+                    <button type="submit" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold flex items-center justify-center gap-xs">
+                        <span class="material-symbols-outlined text-lg">save</span>
+                        ADD PRODUCT TO DATABASE
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Master Product Inventory Table (Col 8) -->
+        <div class="lg:col-span-8 glass-card p-lg rounded-xl border-white/10 space-y-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-xl">table_chart</span>
+                    <h2 class="font-headline-md text-xl text-on-surface font-semibold tracking-tight">Active Inventory Records</h2>
+                </div>
+                <div class="flex items-center bg-surface-container rounded px-sm py-xs border border-outline-variant w-full sm:w-64">
+                    <span class="material-symbols-outlined text-outline text-base">search</span>
+                    <input id="search-input" onkeyup="filterInventory()" class="bg-transparent border-none focus:ring-0 text-label-spec font-label-spec w-full placeholder:text-outline text-xs" placeholder="Search by name, category..." type="text"/>
+                </div>
+            </div>
+
+            <!-- Table Wrapper -->
+            <div class="overflow-x-auto rounded border border-outline-variant/30">
+                <table class="w-full text-left border-collapse font-body-md text-sm">
+                    <thead>
+                        <tr class="bg-surface-container-high border-b border-outline-variant text-outline font-label-caps text-xs">
+                            <th class="p-sm">Image</th>
+                            <th class="p-sm">Product Name</th>
+                            <th class="p-sm">Category</th>
+                            <th class="p-sm">Price</th>
+                            <th class="p-sm">Status Badge</th>
+                            <th class="p-sm text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body" class="divide-y divide-outline-variant/30">
+                        <!-- Dynamic Rows Inserted Here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex items-center justify-between pt-sm text-xs text-outline">
+                <span>Showing all replicated database rows</span>
+                <span id="row-count">0 rows</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Edit Product Modal (Hidden by Default) -->
+<div id="edit-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-gutter transition-all duration-300">
+    <div class="glass-card p-lg rounded-xl border-primary-fixed-dim max-w-2xl w-full space-y-md shadow-[0_0_50px_rgba(0,243,255,0.2)] animate-in fade-in zoom-in duration-200">
+        <div class="flex items-center justify-between pb-sm border-b border-outline-variant">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-xl">edit</span>
+                <h3 class="font-headline-md text-xl text-on-surface font-bold">Edit Product Record</h3>
+            </div>
+            <button onclick="closeEditModal()" class="text-outline hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+        <form id="edit-product-form" onsubmit="saveEditProduct(event)" class="space-y-sm">
+            <input id="edit-prod-id" type="hidden" />
+            <div>
+                <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-name">Product Name *</label>
+                <input id="edit-prod-name" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+            </div>
+            <div class="grid grid-cols-2 gap-sm">
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-price">Current Price *</label>
+                    <input id="edit-prod-price" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+                </div>
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-old-price">Old Price</label>
+                    <input id="edit-prod-old-price" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-sm">
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-category">Category *</label>
+                    <select id="edit-prod-category" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm">
+                        <option value="Business Laptops">Business Laptops</option>
+                        <option value="Gaming Laptops">Gaming Laptops</option>
+                        <option value="Student Laptops">Student Laptops</option>
+                        <option value="Creative Laptops">Creative Laptops</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-badge">Stock Badge *</label>
+                    <input id="edit-prod-badge" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+                </div>
+            </div>
+            <div>
+                <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-image">Image URL / Path *</label>
+                <input id="edit-prod-image" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+            </div>
+            <div>
+                <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-specs">Key Specs Summary *</label>
+                <input id="edit-prod-specs" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+            </div>
+            <div>
+                <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-desc">Full Description *</label>
+                <textarea id="edit-prod-desc" required rows="4" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm"></textarea>
+            </div>
+            <div class="pt-sm flex gap-sm">
+                <button type="submit" class="flex-1 bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+                    SAVE CHANGES
+                </button>
+                <button type="button" onclick="closeEditModal()" class="px-md border border-outline-variant text-outline hover:text-on-surface hover:border-outline py-sm font-label-caps text-label-caps rounded transition-all">
+                    CANCEL
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest border-t border-outline-variant opacity-80 hover:opacity-100 transition-opacity">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
+        <div class="flex flex-col gap-sm">
+            <span class="font-headline-sm text-headline-sm text-on-surface">CLASSIC COMPUTERS</span>
+            <p class="font-label-spec text-label-spec text-on-surface-variant">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">NAVIGATE</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">LEGAL</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Hardware Warranty</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">RESOURCES</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Partner Portal</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="admin.html">Admin Portal</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Admin Console Logic -->
+<script>
+    const defaultInventory = [
+        {
+            id: "flagship-1",
+            name: "HP EliteBook 840 G5",
+            price: "₹23,500",
+            oldPrice: "₹25,500",
+            category: "Business Laptops",
+            image: "images/hp_elitebook_840_g5_1.jpg",
+            badge: "Flagship Deal",
+            specs: "Intel Core i5 (8th Gen) / 8GB RAM / 256GB SSD / Ultra Slim Metal Body",
+            description: "Apne kaam aur daily tasks ko fast aur stylish banayein HP EliteBook 840 G5 ke sath. Ek premium, ultra-slim design aur durable metal body ke sath aane wala ye laptop professionals, students aur business use ke liye ek perfect choice hai."
+        },
+        {
+            id: "prod-1",
+            name: "VALKYRIE-G9",
+            price: "$2,499.00",
+            oldPrice: "",
+            category: "Gaming Laptops",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDjHjqceMPipfyVjbO8aFlMtiULv0jxfDy2pyWxs24TQfR4IVD4xtSxy8FaHG_lbqEuTt83QMOVXIwh6TOf1Dl__wS7KqYNd7yyjI8G6LQnk09TSjPhrnv8XXz13Qjl5LyPiZXPoyNSa7gosNd_ukoTZorx2KU4Gkv6itjkcM4DsZyl6tJxsYvF4Emi4DhyscSQALFJe3zj0nQsHkx2F6wKVXqMeo50kUYuu-0Wrtlw3RnDlrDUKVpZz0Jv8G5FyoMLrLjp3ILEihE",
+            badge: "In Stock",
+            specs: "RTX 4090 / 32GB RAM / i9-13980HX / 17.3\" 240Hz QHD",
+            description: "A high-end gaming laptop with a futuristic, angular design sits on a reflective black glass surface."
+        },
+        {
+            id: "prod-2",
+            name: "ZENITH X1",
+            price: "$1,850.00",
+            oldPrice: "",
+            category: "Business Laptops",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAa_mGSNZv4WQ8E9vUQnoSzWSnNtiniOqSivU3jex6RfGxqHFI9RdEZFafzHVJmdy2WxRwffeRmBPKN9JEcQXzxd-uH5VDAmN2GxsI0cVsu-jBszxsOFDqQjnmigDyyEWm1V3Gm0NopQoQ6GK2P7QdpaeFHbHoatnzxXcYZxN8dgYV_ZpPbEuDUSHJHLSFgUUA1O7X723vcVkENSE1wRzdbO_8oxfCKkYffni5F8uFqm-lxFOUA4uxzhn2r2jUnG-vQT5b9eR-od1E",
+            badge: "Enterprise",
+            specs: "Enterprise Security Suite / 22 Hour Runtime / 1.1kg Carbon Chassis",
+            description: "A sleek, ultra-thin professional business laptop in brushed titanium finish resting on a minimalist desk."
+        },
+        {
+            id: "prod-3",
+            name: "NEXUS BOOK",
+            price: "$999.00",
+            oldPrice: "",
+            category: "Student Laptops",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAJxKx4bgxV17NJHfW7wAUtUYfXI2UjmvWKyJ7sv17wCui-_Rzvb6lXcPGc1Jv3vjZf2TS4PlrDm_U-sYVfETlIVMnKY2UUc5iGk0p8A_m82MZjQlvDKHhk8HDe-UNFt63Y5MfuTJQ9c3WmpHNfMf88oZt5rZ6ogTwErAmonU4dfmURBubVLLWcbowv1IiaiAq1Y9OugjIaM7iT_3RGjDu0JhyK3WBit9R90_gw-52GUOtuzMjAQlNMFGtZ2yjGx4M3JGvGbPb7lQ0",
+            badge: "Education",
+            specs: "Silent Mechanical Keys / 1TB Cloud Integration / High-Efficiency Chip",
+            description: "A modern, minimalist student laptop with a clean white and silver design shown in a bright, modern learning environment."
+        },
+        {
+            id: "prod-4",
+            name: "APEX CORE MK.1",
+            price: "$199.00",
+            oldPrice: "",
+            category: "Accessories",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBVdK5V_hF0JlRgockgzpeX4gngwFDFg3nsWiqPyVmw35XRDfLI0UEDPGchM38L4lopAAGI9lI7vSf1gqnoCPxq3szTyWQZbAZ9nzNhWHF72zqGqAAFXhz91fWUEWRUvpkcdXoQqHODcroqBDEDPSnwbyob0bipV-zRqnd3T-CX4RjWDsLB1JgsS30XhX-F6AeyajnkjT89jDhTICd8lNpwej6aoktv0gMSMBWn7OFELPcCC2XO_FUBQXfSOJnWlhKk4m3pQnge5Us",
+            badge: "Accessory",
+            specs: "0.1ms Response Time / ARGB Custom Sync / Optical Switches",
+            description: "A macro shot of a high-performance mechanical gaming keyboard with semi-transparent keycaps."
+        },
+        {
+            id: "prod-5",
+            name: "TITAN PRO 16",
+            price: "$3,200.00",
+            oldPrice: "",
+            category: "Creative Laptops",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDGuQFKcygLZvQNeKmtHgwyEr0hj6RX0VNjnz0bpDj5AnVwVbCyZGRjgKLkIqJdE9zE6IGimJrGLEX9R2k4DDzu-XKCkrU_h2sgZ9fHWkm1UoV34Qw8Phr3yMXt6fPXSvesDGaTC4teGTOAStaDkOq3wa9I0VC8H7oa6PZvRbdI_SnJmcYO4uRjoWVtsqAAhRNkpcRT7qgz5_BnzfDK3GzAs49AZp9Jun4nMWTn8cmm5GtBxT-pxKcy8vt1S2BtjJZy7VpY-7SHq6Y",
+            badge: "Workstation",
+            specs: "8K Video Encode Ready / 64GB DDR5 Memory / RT Core Optimized",
+            description: "A powerful creative workstation laptop featured in a dark, high-tech design studio."
+        },
+        {
+            id: "prod-6",
+            name: "HORIZON ULTRA",
+            price: "$749.00",
+            oldPrice: "",
+            category: "Accessories",
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLqSHJ6Z-zy663HmbjxRVMRsP7gtbmt-5dT51k07FP_4fOas5fo7kyX0kp371EDUtB2NLnXXbgY6HdKNzzziGj6kbGT7sI160IfK5zdKNsudGt4nmtiDH_ogsdMVQ9WcuAsBEIsRxlTrpaXa0-vBex9E6TnnYNvmIenivF_LpNlHMa9DN40BXUMFZuCSewpZCUtqxvVA0lJ7WcbbZ3Sppz_xxyGYDTczK36dJGSx4hGp6UGRvvj7n1ZHVfQLLS_xlm5dGFBehL5Yc",
+            badge: "Display",
+            specs: "49\" OLED Curved Panel / 0.03ms GTG Speed / 100% DCI-P3 Color",
+            description: "A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula."
+        }
+    ];
+
+    let inventory = [];
+
+    // Initialize & Load from localStorage
+    function initConsole() {
+        const stored = localStorage.getItem("classic_computers_inventory");
+        if (stored) {
+            try {
+                inventory = JSON.parse(stored);
+            } catch (e) {
+                inventory = [...defaultInventory];
+            }
+        } else {
+            inventory = [...defaultInventory];
+            saveToLocalStorage();
+        }
+        renderTable();
+        updateStats();
+    }
+
+    function saveToLocalStorage() {
+        localStorage.setItem("classic_computers_inventory", JSON.stringify(inventory));
+    }
+
+    function updateStats() {
+        document.getElementById("stat-total").innerText = inventory.length;
+        const flagshipCount = inventory.filter(p => p.badge.toLowerCase().includes("flagship") || p.id.includes("flagship")).length;
+        document.getElementById("stat-flagship").innerText = flagshipCount;
+        document.getElementById("row-count").innerText = `${inventory.length} active database rows`;
+    }
+
+    function renderTable(filterQuery = "") {
+        const tbody = document.getElementById("inventory-table-body");
+        tbody.innerHTML = "";
+
+        const filtered = inventory.filter(prod => {
+            const q = filterQuery.toLowerCase();
+            return prod.name.toLowerCase().includes(q) || prod.category.toLowerCase().includes(q) || prod.specs.toLowerCase().includes(q);
+        });
+
+        filtered.forEach(prod => {
+            const tr = document.createElement("tr");
+            tr.className = "border-b border-outline-variant/30 hover:bg-surface-container/50 transition-colors";
+            tr.innerHTML = `
+                <td class="p-sm w-16">
+                    <div class="w-12 h-12 bg-surface-container rounded overflow-hidden border border-white/10 flex items-center justify-center">
+                        <img alt="${prod.name}" src="${prod.image}" class="w-full h-full object-cover onerror="this.src='https://via.placeholder.com/150'" />
+                    </div>
+                </td>
+                <td class="p-sm">
+                    <div class="font-headline-md text-base text-on-surface font-semibold">${prod.name}</div>
+                    <div class="text-xs text-outline max-w-xs truncate">${prod.specs}</div>
+                </td>
+                <td class="p-sm">
+                    <span class="px-sm py-[2px] bg-surface-container text-secondary border border-outline-variant rounded font-label-spec text-xs">${prod.category}</span>
+                </td>
+                <td class="p-sm">
+                    <div class="font-headline-md text-base text-primary-fixed-dim font-bold">${prod.price}</div>
+                    ${prod.oldPrice ? `<div class="text-[10px] text-outline line-through">${prod.oldPrice}</div>` : ''}
+                </td>
+                <td class="p-sm">
+                    <span class="px-sm py-[2px] bg-primary-container/20 text-primary-fixed-dim border border-primary-fixed-dim/30 rounded font-label-spec text-xs uppercase tracking-wider">${prod.badge}</span>
+                </td>
+                <td class="p-sm text-right space-x-xs whitespace-nowrap">
+                    <button onclick="openEditModal('${prod.id}')" class="px-sm py-xs bg-surface-container text-primary-fixed-dim border border-primary-fixed-dim/30 hover:bg-primary-fixed-dim/10 rounded font-label-spec text-xs transition-all">
+                        Edit
+                    </button>
+                    <button onclick="deleteProduct('${prod.id}')" class="px-sm py-xs bg-surface-container text-error border border-error/30 hover:bg-error/10 rounded font-label-spec text-xs transition-all">
+                        Delete
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function filterInventory() {
+        const query = document.getElementById("search-input").value;
+        renderTable(query);
+    }
+
+    function addProduct(event) {
+        event.preventDefault();
+        const newProd = {
+            id: "custom-" + Date.now(),
+            name: document.getElementById("prod-name").value,
+            price: document.getElementById("prod-price").value,
+            oldPrice: document.getElementById("prod-old-price").value,
+            category: document.getElementById("prod-category").value,
+            badge: document.getElementById("prod-badge").value,
+            image: document.getElementById("prod-image").value,
+            specs: document.getElementById("prod-specs").value,
+            description: document.getElementById("prod-desc").value
+        };
+
+        inventory.unshift(newProd);
+        saveToLocalStorage();
+        renderTable();
+        updateStats();
+        document.getElementById("add-product-form").reset();
+        alert(`SUCCESS: "${newProd.name}" added to local inventory database!`);
+    }
+
+    function deleteProduct(id) {
+        const item = inventory.find(p => p.id === id);
+        if (confirm(`CRITICAL ACTION: Are you sure you want to delete "${item ? item.name : id}" from the inventory database?`)) {
+            inventory = inventory.filter(p => p.id !== id);
+            saveToLocalStorage();
+            renderTable();
+            updateStats();
+        }
+    }
+
+    function openEditModal(id) {
+        const prod = inventory.find(p => p.id === id);
+        if (!prod) return;
+
+        document.getElementById("edit-prod-id").value = prod.id;
+        document.getElementById("edit-prod-name").value = prod.name;
+        document.getElementById("edit-prod-price").value = prod.price;
+        document.getElementById("edit-prod-old-price").value = prod.oldPrice || "";
+        document.getElementById("edit-prod-category").value = prod.category;
+        document.getElementById("edit-prod-badge").value = prod.badge;
+        document.getElementById("edit-prod-image").value = prod.image;
+        document.getElementById("edit-prod-specs").value = prod.specs;
+        document.getElementById("edit-prod-desc").value = prod.description;
+
+        const modal = document.getElementById("edit-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    }
+
+    function closeEditModal() {
+        const modal = document.getElementById("edit-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
+
+    function saveEditProduct(event) {
+        event.preventDefault();
+        const id = document.getElementById("edit-prod-id").value;
+        const index = inventory.findIndex(p => p.id === id);
+        if (index === -1) return;
+
+        inventory[index] = {
+            id: id,
+            name: document.getElementById("edit-prod-name").value,
+            price: document.getElementById("edit-prod-price").value,
+            oldPrice: document.getElementById("edit-prod-old-price").value,
+            category: document.getElementById("edit-prod-category").value,
+            badge: document.getElementById("edit-prod-badge").value,
+            image: document.getElementById("edit-prod-image").value,
+            specs: document.getElementById("edit-prod-specs").value,
+            description: document.getElementById("edit-prod-desc").value
+        };
+
+        saveToLocalStorage();
+        renderTable();
+        updateStats();
+        closeEditModal();
+        alert("SUCCESS: Product record updated successfully!");
+    }
+
+    function resetDefault() {
+        if (confirm("WARNING: This will reset the database back to the original 7 default products. All custom added products will be lost. Proceed?")) {
+            inventory = [...defaultInventory];
+            saveToLocalStorage();
+            renderTable();
+            updateStats();
+            alert("DATABASE RESET: Default inventory restored.");
+        }
+    }
+
+    function exportJSON() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(inventory, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", "classic_computers_inventory_backup.json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    // Initialize on load
+    window.onload = initConsole;
+</script>
+</body>
+</html>
