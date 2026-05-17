@@ -1,11 +1,11 @@
-# CLASSIC_COMPUTE | Wholesale 3D Tech Showroom
+# CLASSIC COMPUTERS | Wholesale 3D Tech Showroom
 
 ![System Status](https://img.shields.io/badge/SYSTEMS-NOMINAL-00dce6?style=for-the-badge&logo=opsgenie)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-000000?style=for-the-badge)
 
-Welcome to the **CLASSIC_COMPUTE Wholesale 3D Tech Showroom** repository. This project serves as a futuristic, glassmorphic digital terminal for enterprise computing procurement, bulk hardware provisioning, and high-fidelity computing systems.
+Welcome to the **Classic Computers Wholesale 3D Tech Showroom** repository. This project serves as a futuristic, glassmorphic digital terminal for enterprise computing procurement, bulk hardware provisioning, and high-fidelity computing systems.
 
 ---
 
