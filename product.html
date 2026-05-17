@@ -219,7 +219,11 @@
             <div class="space-y-sm pt-md border-t border-outline-variant/30">
                 <button onclick="inquireProduct()" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-md font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,243,255,0.5)] rounded-xl font-extrabold flex items-center justify-center gap-sm tracking-wider">
                     <span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
-                    PROCEED TO BUY / INQUIRE
+                    PROCEED TO BUY / INQUIRE (FORM)
+                </button>
+                <button onclick="directWhatsApp()" class="w-full bg-[#25D366] text-black py-md font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] rounded-xl font-extrabold flex items-center justify-center gap-sm tracking-wider">
+                    <span class="material-symbols-outlined text-xl">chat</span>
+                    🚀 DIRECT WHATSAPP UPLINK
                 </button>
                 <button onclick="window.location.href='contact.html'" class="w-full border border-outline-variant text-on-surface py-md font-label-caps text-label-caps transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded-xl flex items-center justify-center gap-sm">
                     <span class="material-symbols-outlined text-xl">support_agent</span>
@@ -498,7 +502,14 @@
     function inquireProduct() {
         if (!currentProduct) return;
         // Redirect to contact with product details
-        window.location.href = `contact.html?prod=${encodeURIComponent(currentProduct.name)}&price=${encodeURIComponent(currentProduct.price)}`;
+        window.location.href = `contact.html?prod=${encodeURIComponent(currentProduct.name)}&price=${encodeURIComponent(currentProduct.price)}&id=${encodeURIComponent(currentProduct.id)}`;
+    }
+
+    function directWhatsApp() {
+        if (!currentProduct) return;
+        const prodLink = window.location.origin + window.location.pathname + `?id=${currentProduct.id}`;
+        const waText = `*Classic Computers Inquiry*\n\n*Product:* ${currentProduct.name}\n*Price:* ${currentProduct.price}\n*Link:* ${prodLink}\n\nHello Classic Computers, I am interested in buying this laptop. Please share availability and delivery details.`;
+        window.open(`https://wa.me/919412182786?text=${encodeURIComponent(waText)}`, '_blank');
     }
 
     window.onload = initProductPage;
