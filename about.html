@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>About Us | CLASSIC_COMPUTE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#3a494b",
+                    "secondary-container": "#484949",
+                    "outline": "#849495",
+                    "tertiary": "#f6f8ff",
+                    "surface-container": "#1f1f1f",
+                    "primary-container": "#00f3ff",
+                    "tertiary-fixed": "#dde3ed",
+                    "primary-fixed-dim": "#00dce6",
+                    "on-error": "#690005",
+                    "on-primary-fixed": "#002022",
+                    "on-tertiary-fixed-variant": "#41474f",
+                    "surface-variant": "#353535",
+                    "primary-fixed": "#6ff6ff",
+                    "tertiary-container": "#d6dce6",
+                    "on-surface": "#e2e2e2",
+                    "on-primary-container": "#006b71",
+                    "secondary-fixed": "#e3e2e2",
+                    "inverse-on-surface": "#303030",
+                    "tertiary-fixed-dim": "#c1c7d1",
+                    "surface-container-low": "#1b1b1b",
+                    "surface-container-highest": "#353535",
+                    "on-primary-fixed-variant": "#004f53",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e2e2e2",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-tint": "#00dce6",
+                    "on-tertiary": "#2b3139",
+                    "secondary": "#c6c6c6",
+                    "surface-dim": "#131313",
+                    "inverse-surface": "#e2e2e2",
+                    "background": "#131313",
+                    "inverse-primary": "#00696f",
+                    "error-container": "#93000a",
+                    "on-secondary": "#2f3131",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "primary": "#e3fdff",
+                    "surface-bright": "#393939",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-container": "#5a6169",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#161c23",
+                    "surface": "#131313",
+                    "on-primary": "#00373a",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-secondary-fixed-variant": "#464747",
+                    "on-surface-variant": "#b9cacb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Sora"],
+                    "label-caps": ["Sora"],
+                    "body-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "headline-md": ["Sora"],
+                    "label-spec": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-spec": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            background-image: radial-gradient(circle at 2px 2px, #010409 1px, transparent 0);
+            background-size: 32px 32px;
+            color: #e2e2e2;
+        }
+        .glass-card {
+            background: rgba(31, 31, 31, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(192, 192, 192, 0.1);
+            border-top: 1px solid rgba(192, 192, 192, 0.3);
+            border-left: 1px solid rgba(192, 192, 192, 0.3);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(0,243,255,0.1)] transition-all duration-300 ease-out">
+    <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-xs">
+            <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary-fixed-dim hover:opacity-80 transition-opacity">CLASSIC_COMPUTE</a>
+        </div>
+        <div class="hidden md:flex gap-lg items-center">
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="contact.html">Contact</a>
+        </div>
+        <button onclick="window.location.href='contact.html'" class="px-md py-sm bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all duration-300">
+            Partner Login
+        </button>
+    </nav>
+</header>
+
+<main class="pt-32 pb-xl">
+<!-- Hero Section -->
+<section class="px-margin-desktop max-w-[1440px] mx-auto mb-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+        <div class="lg:col-span-7">
+            <span class="font-label-spec text-label-spec text-primary-fixed-dim block mb-base uppercase tracking-[0.2em]">Established 1998</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface mb-md">
+                Architecting the <br/><span class="text-primary-fixed-dim">Next Generation</span> of Hardware.
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg leading-relaxed">
+                Classic Computer Wholesale stands at the vanguard of enterprise computing distribution. For over two decades, we have engineered custom integration pipelines and provisioned elite hardware assets for Fortune 500 datacenters, research institutions, and global reseller networks. Our commitment to rigorous benchmarking and zero-tolerance failure rates ensures every deployed cluster operates at peak operational capacity.
+            </p>
+        </div>
+        <div class="lg:col-span-5 relative">
+            <div class="glass-card aspect-square w-full rounded-xl overflow-hidden relative group">
+                <img alt="Server Hardware" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" data-alt="A high-tech macro photograph of a liquid-cooled server motherboard glowing with cyan neon lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChjvwRDkV6RXHB6JcD-Kmk_XfGTQuVBZeDd7u6823eUwcdNTtb-wOSgd3slsLgLvqsQz5JDeGksGgDtaf2g7C60xaG1dVyLI8gzuNReXRxgl7NeHh3WLDkhY_eDpP6JKeLADTZhruz4V0n_TNcoOgTu0H3789-WfgE6u6N18XAHTI7bu956PkzpHkn6HxJZyrHCtSjev9NLlxuXcdayTkOrHdiFszgYUKMjIHwmYU_UvyGcNem3NWtM52NtcPTgbwuTegLliPDJb0"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission (Bento Grid) -->
+<section class="px-margin-desktop max-w-[1440px] mx-auto mb-xl">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="md:col-span-2 glass-card p-lg rounded-lg flex flex-col justify-between">
+            <div>
+                <span class="material-symbols-outlined text-primary-fixed-dim text-[48px] mb-md" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                <h2 class="font-headline-lg text-headline-lg mb-md text-primary">The Mission</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Our mission is to architect and deliver zero-latency compute power to global enterprises without compromise. We operate on three foundational principles: unyielding hardware integrity, transparent wholesale economics, and rapid global deployment. By bridging the gap between cutting-edge silicon fabrication and enterprise infrastructure, we empower organizations to scale their computational horizons seamlessly.
+                </p>
+            </div>
+        </div>
+        <div class="glass-card p-lg rounded-lg border-primary-container/20 flex flex-col justify-center">
+            <span class="material-symbols-outlined text-primary-fixed-dim text-[48px] mb-md">visibility</span>
+            <h2 class="font-headline-md text-headline-md mb-base text-primary">Vision</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                To become the primary interface between human ambition and silicon reality.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Futuristic Timeline -->
+<section class="px-margin-desktop max-w-[1440px] mx-auto mb-xl">
+    <h2 class="font-headline-lg text-headline-lg mb-xl text-center">Legacy of <span class="text-primary-fixed-dim">Performance</span></h2>
+    <div class="relative py-lg">
+        <!-- Central Line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline-variant hidden md:block"></div>
+        <div class="space-y-xl relative">
+            <!-- 1998 -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-lg">
+                <div class="md:w-1/2 text-left md:text-right order-2 md:order-1">
+                    <h3 class="font-headline-md text-headline-md text-primary-fixed-dim mb-xs">1998: The Genesis</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Founding of Classic Computer in a small Silicon Valley lab, specializing in custom-built workstation chassis.</p>
+                </div>
+                <div class="z-10 bg-primary-container w-4 h-4 rounded-full shadow-[0_0_10px_#00f3ff] order-1 md:order-2"></div>
+                <div class="md:w-1/2 order-3 hidden md:block"></div>
+            </div>
+            <!-- 2012 -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-lg">
+                <div class="md:w-1/2 order-2 md:order-1 hidden md:block"></div>
+                <div class="z-10 bg-primary-container w-4 h-4 rounded-full shadow-[0_0_10px_#00f3ff] order-1 md:order-2"></div>
+                <div class="md:w-1/2 text-left order-3">
+                    <h3 class="font-headline-md text-headline-md text-primary-fixed-dim mb-xs">2012: Global Pivot</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Transitioned to large-scale wholesale operations, securing exclusive partnerships with tier-1 hardware manufacturers.</p>
+                </div>
+            </div>
+            <!-- 2024 -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-lg">
+                <div class="md:w-1/2 text-left md:text-right order-2 md:order-1">
+                    <h3 class="font-headline-md text-headline-md text-primary-fixed-dim mb-xs">2024: Compute Hegemony</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Launching the CLASSIC_COMPUTE automated inventory system, serving over 500 enterprise partners worldwide.</p>
+                </div>
+                <div class="z-10 bg-primary-container w-4 h-4 rounded-full shadow-[0_0_10px_#00f3ff] order-1 md:order-2"></div>
+                <div class="md:w-1/2 order-3 hidden md:block"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="px-margin-desktop max-w-[1440px] mx-auto">
+    <div class="mb-lg flex flex-col sm:flex-row sm:items-end justify-between border-b border-outline-variant pb-base gap-sm">
+        <h2 class="font-headline-lg text-headline-lg">Executive <span class="text-primary-fixed-dim">Nodes</span></h2>
+        <span class="font-label-spec text-label-spec text-on-surface-variant mb-xs">Level 4 Access Required</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <!-- Team Member 1 -->
+        <div class="glass-card group hover:border-primary-container/50 transition-all overflow-hidden rounded-lg">
+            <div class="aspect-[3/4] relative overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                <img alt="CEO" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A professional portrait of a tech executive in a modern, dark office environment with subtle blue backlighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-wNa-OHnRLaVqSQyIj-kfn35cijX5OA2sKvmQmnwf9jAH8reCFioF-8b5lPv4UKCUrhAi71dE4oqZHJ_dCk9f7JVHf7YRbFZuEW3KSrzmxlZ_2x5a3A-GyBctvDFB3N8Iijrw-WpCBw3SpXwy3sKswJ2TpKuDsNX5OHY3bQOIO3o_lChFAXtk2PBN1IzK60q7eal-OVrlvhEo_QjUyfKSFUmsa4zc2vQ92dvWKKe02LFJRq90vdSGZpRmHyfeyY57YaW1F4LUZEw"/>
+                <div class="absolute bottom-0 left-0 w-full p-md bg-gradient-to-t from-black via-black/80 to-transparent">
+                    <h4 class="font-headline-md text-headline-md text-on-surface">Vance Sterling</h4>
+                    <span class="font-label-spec text-label-spec text-primary-fixed-dim">Chief Architect</span>
+                </div>
+            </div>
+        </div>
+        <!-- Team Member 2 -->
+        <div class="glass-card group hover:border-primary-container/50 transition-all overflow-hidden rounded-lg">
+            <div class="aspect-[3/4] relative overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                <img alt="COO" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A high-resolution professional portrait of a woman in a technical leadership role, set against a background of blurred servers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPEligfxgYET2mnxUA6o-pA5MFhckAa3XtBa2qe2rqFBiviYdef852nFYmDRemycwk4-v0UYF-JncNozr5zNtKG_H8bVEyQeCK8GFU3FLoA6wSlQ-Xl8bNArOEW_DSJf3VEIj4kl7J5iwec_HT8ML5qnYhodSuNTde-uLvnOgXeFw1evbP59ctjCl1ogW9HdhOaXtXtI7JxUjHJb6O_bAy_dNOdhOCli1rsyg5p8dSrwVIqIskRur4PSATReOXq9m--Un0jbSZJ4E"/>
+                <div class="absolute bottom-0 left-0 w-full p-md bg-gradient-to-t from-black via-black/80 to-transparent">
+                    <h4 class="font-headline-md text-headline-md text-on-surface">Dr. Elena Kostic</h4>
+                    <span class="font-label-spec text-label-spec text-primary-fixed-dim">Director of Systems</span>
+                </div>
+            </div>
+        </div>
+        <!-- Team Member 3 -->
+        <div class="glass-card group hover:border-primary-container/50 transition-all overflow-hidden rounded-lg">
+            <div class="aspect-[3/4] relative overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                <img alt="VP Sales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A portrait of a male tech lead with a focused, professional expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Tq7bWoETsA0Nh5UxEfTczsk2pTj-WRQ-L9_U9tDOVst3mw4amR5PzqHw05oP7m1uo5T-gxlH2nDUO1P7hN6KvKreb7fVIiMYYa7L6TW1SJKR5WkaU3tjxlX37QPHRpF9KAzuOjMR7EVa37ZhIOeCjWS-7EpkVqc7BuntzuJ3xgDZSrcJZo425Iuxytuz76gOAEzPA4udqrsYPQ6IpOxUfsNnosMnKdFHi3db8gA_cU694YuyBazY3Wobfe5aENFQD7mMwoMsMKA"/>
+                <div class="absolute bottom-0 left-0 w-full p-md bg-gradient-to-t from-black via-black/80 to-transparent">
+                    <h4 class="font-headline-md text-headline-md text-on-surface">Marcus Thorne</h4>
+                    <span class="font-label-spec text-label-spec text-primary-fixed-dim">Head of Logistics</span>
+                </div>
+            </div>
+        </div>
+        <!-- Empty/Recruiting Card -->
+        <div onclick="window.location.href='contact.html'" class="glass-card border-dashed flex flex-col items-center justify-center p-lg group cursor-pointer rounded-lg">
+            <span class="material-symbols-outlined text-[64px] text-outline-variant group-hover:text-primary-fixed-dim transition-colors mb-md">add_circle</span>
+            <h4 class="font-headline-md text-headline-md text-outline-variant group-hover:text-on-surface transition-colors">Join the Node</h4>
+            <p class="font-label-spec text-label-spec text-outline text-center mt-base">Recruiting Lead Hardware Engineers</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest border-t border-outline-variant opacity-80 hover:opacity-100 transition-opacity">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
+        <div class="flex flex-col gap-sm">
+            <span class="font-headline-sm text-headline-sm text-on-surface">CLASSIC_COMPUTE</span>
+            <p class="font-label-spec text-label-spec text-on-surface-variant">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">NAVIGATE</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">LEGAL</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Hardware Warranty</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">RESOURCES</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Partner Portal</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Status Board</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

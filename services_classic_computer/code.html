@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(31, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .neon-glow:hover {
+            box-shadow: 0px 0px 15px rgba(0, 243, 255, 0.4);
+        }
+        .grid-bg {
+            background-image: linear-gradient(#010409 1px, transparent 1px), linear-gradient(90deg, #010409 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#3a494b",
+                    "secondary-container": "#484949",
+                    "outline": "#849495",
+                    "tertiary": "#f6f8ff",
+                    "surface-container": "#1f1f1f",
+                    "primary-container": "#00f3ff",
+                    "tertiary-fixed": "#dde3ed",
+                    "primary-fixed-dim": "#00dce6",
+                    "on-error": "#690005",
+                    "on-primary-fixed": "#002022",
+                    "on-tertiary-fixed-variant": "#41474f",
+                    "surface-variant": "#353535",
+                    "primary-fixed": "#6ff6ff",
+                    "tertiary-container": "#d6dce6",
+                    "on-surface": "#e2e2e2",
+                    "on-primary-container": "#006b71",
+                    "secondary-fixed": "#e3e2e2",
+                    "inverse-on-surface": "#303030",
+                    "tertiary-fixed-dim": "#c1c7d1",
+                    "surface-container-low": "#1b1b1b",
+                    "surface-container-highest": "#353535",
+                    "on-primary-fixed-variant": "#004f53",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e2e2e2",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-tint": "#00dce6",
+                    "on-tertiary": "#2b3139",
+                    "secondary": "#c6c6c6",
+                    "surface-dim": "#131313",
+                    "inverse-surface": "#e2e2e2",
+                    "background": "#131313",
+                    "inverse-primary": "#00696f",
+                    "error-container": "#93000a",
+                    "on-secondary": "#2f3131",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "primary": "#e3fdff",
+                    "surface-bright": "#393939",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-container": "#5a6169",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#161c23",
+                    "surface": "#131313",
+                    "on-primary": "#00373a",
+                    "on-secondary-container": "#b8b8b8",
+                    "on-secondary-fixed-variant": "#464747",
+                    "on-surface-variant": "#b9cacb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Sora"],
+                    "label-caps": ["Sora"],
+                    "body-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "headline-md": ["Sora"],
+                    "label-spec": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-spec": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background grid-bg min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(0,243,255,0.1)] transition-all duration-300 ease-out">
+<div class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary-fixed-dim">
+                CLASSIC_COMPUTE
+            </div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-label-spec text-label-spec" href="#">Showroom</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-label-spec text-label-spec" href="#">Inventory</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-label-spec text-label-spec" href="#">Benchmarks</a>
+<a class="text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1 font-label-spec text-label-spec" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="bg-primary-container text-on-primary-fixed px-md py-base font-label-spec text-label-spec hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all uppercase">
+                    Partner Login
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-[160px] pb-xl px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Hero Section -->
+<section class="mb-xl text-center md:text-left flex flex-col md:flex-row items-center gap-lg">
+<div class="flex-1">
+<span class="inline-block bg-surface-container border border-primary-fixed-dim text-primary-fixed-dim px-sm py-xs font-label-spec text-label-spec mb-md">
+                    SERVICE_PROTOCOL_v4.0
+                </span>
+<h1 class="font-display-lg text-display-lg text-primary-fixed-dim mb-md">Technical Solutions</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Classic Computer provides industrial-grade hardware logistics and professional technical lifecycle management for wholesale partners. From bulk laptop provisioning to custom architectural business deals.
+                </p>
+</div>
+<div class="w-full md:w-1/2 glass-card h-[300px] flex items-center justify-center">
+<img alt="Tech Core" class="w-full h-full object-cover opacity-60" data-alt="A high-tech digital server room with glowing cyan and silver hardware components. Cinematic lighting creates sharp highlights on metal surfaces and glass panels. The atmosphere is futuristic and clean, dominated by a deep obsidian background and intense neon cyan data streams. Professional technical photography style with deep contrast and holographic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbUE9Qy_3YN-Y2-ouN-h5hu2qI7Lm33bn9cOTJe9KZIEhhZxaTgcbXwsvDcJ7ZLtPblswAhzVoKaXzACoNazE0Ode4T6F5ah7g0xRrt7864-gjsednG2Y2eWTa50i13teE3gvhsrIKEBE8-2Rx51NTbNq-kwrUcoW4Hj9HgbnqOt6RMz2YOp0pHlZwONpRLFLMzPqCds76CoOmq_NHt2BllQKoM0IDB3ttwnBFDzaFYQQHamhszjNtq463spXS9Hwqf4g3k5cpjXQ"/>
+</div>
+</section>
+<!-- Services Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-gutter mb-xl">
+<!-- Large Card: Bulk Laptop Supply -->
+<div class="md:col-span-2 md:row-span-2 glass-card p-lg group cursor-pointer transition-all duration-300 neon-glow">
+<div class="flex justify-between items-start mb-lg">
+<span class="material-symbols-outlined text-[48px] text-primary-fixed-dim" data-icon="laptop_windows" data-weight="fill">laptop_windows</span>
+<span class="font-label-spec text-label-spec text-primary-fixed-dim opacity-50">S_01</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-md group-hover:text-primary-fixed-dim transition-colors">Bulk Laptop Supply</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                    Comprehensive fleet procurement for enterprise environments. We maintain deep inventory of workstation-grade hardware, ensuring immediate scalability for your workforce demands.
+                </p>
+<div class="mt-auto pt-lg border-t border-white/5 font-label-spec text-label-spec text-primary-fixed-dim">
+                    [ Add Services Details Here ]
+                </div>
+</div>
+<!-- Wholesale Pricing -->
+<div class="md:col-span-2 glass-card p-md group cursor-pointer transition-all duration-300 neon-glow">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="payments">payments</span>
+<h3 class="font-headline-md text-headline-md">Wholesale Pricing</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Exclusive tier-based pricing models for registered wholesalers and technology resellers. Optimized margin management for bulk procurement cycles.
+                </p>
+<div class="mt-md font-label-spec text-label-spec text-primary-fixed-dim/70">
+                    [ Add Services Details Here ]
+                </div>
+</div>
+<!-- Repair & Support -->
+<div class="glass-card p-md group cursor-pointer transition-all duration-300 neon-glow">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="build">build</span>
+<h3 class="font-headline-md text-headline-md">Repair &amp; Support</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Mission-critical technical assistance and hardware lifecycle maintenance.
+                </p>
+<div class="mt-sm font-label-spec text-label-spec text-primary-fixed-dim/70">
+                    [ Add Services Details Here ]
+                </div>
+</div>
+<!-- Custom Deals -->
+<div class="glass-card p-md group cursor-pointer transition-all duration-300 neon-glow">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="handshake">handshake</span>
+<h3 class="font-headline-md text-headline-md">Custom Business Deals</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Tailored architectural hardware bundles designed for specific industry requirements.
+                </p>
+<div class="mt-sm font-label-spec text-label-spec text-primary-fixed-dim/70">
+                    [ Add Services Details Here ]
+                </div>
+</div>
+</section>
+<!-- Detailed Feature Section -->
+<section class="space-y-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1">
+<h2 class="font-headline-lg text-headline-lg text-primary-fixed-dim mb-md">Infrastructure as a Service</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                        Our repair centers are equipped with the latest diagnostic arrays to ensure that every machine leaving our warehouse meets the strict CLASSIC_COMPUTE performance benchmarks.
+                    </p>
+<div class="space-y-sm">
+<div class="flex items-center gap-md p-md glass-card border-none bg-surface-container-low">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="verified_user">verified_user</span>
+<span class="font-label-spec text-label-spec">CERTIFIED HARDWARE INTEGRITY</span>
+</div>
+<div class="flex items-center gap-md p-md glass-card border-none bg-surface-container-low">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-label-spec text-label-spec">RAPID DEPLOYMENT PROTOCOLS</span>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 glass-card h-[400px] border-primary-fixed-dim/20">
+<img alt="Circuitry" class="w-full h-full object-cover opacity-50" data-alt="Detailed macro photograph of high-end computer circuitry and microprocessors. The scene is bathed in a futuristic cyan neon glow, highlighting the intricate geometric paths of the hardware. Dark, obsidian-like surfaces reflect the cool blue lighting, creating a sense of advanced technology and precision engineering. Minimalist technical aesthetic with high contrast and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbRnk-kqFgT3fHkyciNHsbnNErzF8bwgcrI7JGJLpLWOBaEuqlpbVoooG_vp5_j8AgU3eKyW_bec4DlD-izRguOGKmMPuW575UPwgGk1HUSUPF0i-8ddYIlyXOrJIRxfpGnp2wqQgK-rwsNFQ7vJ7u1chplWBrAWmKjG5NLHnkHvJl-soUshz6WvMXp_37CJ1yav83jFRt_SMPtnCdPC0-bjJa4Adv-QGlb-NN7r4TDxJ5ITpe6nJx5tRLeaZoyxwq6p6TPTREFag"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto opacity-80 hover:opacity-100 transition-opacity">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-sm text-headline-sm text-on-surface mb-md">CLASSIC COMPUTER WHOLESALE</div>
+<p class="font-label-spec text-label-spec text-primary-fixed-dim mb-md">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-base">Support Channels</span>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Hardware Warranty</a>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-base">Legal Registry</span>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>
