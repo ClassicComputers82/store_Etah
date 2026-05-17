@@ -435,6 +435,17 @@
             description: "Apne kaam aur daily tasks ko fast aur stylish banayein HP EliteBook 840 G5 ke sath. Ek premium, ultra-slim design aur durable metal body ke sath aane wala ye laptop professionals, students aur business use ke liye ek perfect choice hai."
         },
         {
+            id: "prod-dell-5420",
+            name: "Dell Latitude 5420",
+            price: "₹24,000",
+            oldPrice: "₹27,000",
+            category: "Business Laptops",
+            image: "images/dell_latitude_5420_1.jpg",
+            badge: "Neat & Clean",
+            specs: "Intel Core i5 (11th Gen) / 8GB RAM / 256GB SSD / Solid Silver Body",
+            description: "Classic Computers par available hai Dell Latitude 5420, jo ek solid aur premium silver body ke sath aata hai. Agar aapko fast processing, smooth multitasking aur reliable battery backup chahiye, toh ye latest 11th Generation laptop aapke liye ek perfect aur budget-friendly choice hai."
+        },
+        {
             id: "prod-1",
             name: "VALKYRIE-G9",
             price: "$2,499.00",
@@ -510,6 +521,14 @@
         if (stored) {
             try {
                 inventory = JSON.parse(stored);
+                // Auto-inject Dell Latitude 5420 if not present
+                if (!inventory.some(p => p.id === "prod-dell-5420")) {
+                    const dell = defaultInventory.find(p => p.id === "prod-dell-5420");
+                    if (dell) {
+                        inventory.splice(1, 0, dell); // Insert after flagship
+                        saveToLocalStorage();
+                    }
+                }
             } catch (e) {
                 inventory = [...defaultInventory];
             }

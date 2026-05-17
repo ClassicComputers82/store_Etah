@@ -281,7 +281,33 @@
         </div>
     </div>
 
-    <!-- Product Card 1: Gaming -->
+    <!-- Product Card 1: Dell Latitude 5420 -->
+    <div class="glass-card p-md flex flex-col h-full group rounded-lg">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Dell Latitude 5420" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/dell_latitude_5420_1.jpg"/>
+            <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded">
+                <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">Neat &amp; Clean</span>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">Dell Latitude 5420</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">₹24,000</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Business Laptops</p>
+            <div class="space-y-xs mb-lg font-label-spec text-xs text-on-surface-variant">
+                <div>• Intel Core i5 (11th Gen)</div>
+                <div>• 8GB RAM / 256GB SSD</div>
+                <div>• Solid Silver Body</div>
+                <div>• Good Battery Backup</div>
+            </div>
+        </div>
+        <button onclick="window.location.href='contact.html'" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+            BUY NOW
+        </button>
+    </div>
+
+    <!-- Product Card 2: Gaming -->
     <div class="glass-card p-md flex flex-col h-full group rounded-lg">
         <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
             <img alt="Gaming Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end gaming laptop with a futuristic, angular design sits on a reflective black glass surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjHjqceMPipfyVjbO8aFlMtiULv0jxfDy2pyWxs24TQfR4IVD4xtSxy8FaHG_lbqEuTt83QMOVXIwh6TOf1Dl__wS7KqYNd7yyjI8G6LQnk09TSjPhrnv8XXz13Qjl5LyPiZXPoyNSa7gosNd_ukoTZorx2KU4Gkv6itjkcM4DsZyl6tJxsYvF4Emi4DhyscSQALFJe3zj0nQsHkx2F6wKVXqMeo50kUYuu-0Wrtlw3RnDlrDUKVpZz0Jv8G5FyoMLrLjp3ILEihE"/>
@@ -526,7 +552,24 @@
         const stored = localStorage.getItem("classic_computers_inventory");
         if (stored) {
             try {
-                const inventory = JSON.parse(stored);
+                let inventory = JSON.parse(stored);
+                // Auto-inject Dell Latitude 5420 if not present
+                if (!inventory.some(p => p.id === "prod-dell-5420")) {
+                    const dell = {
+                        id: "prod-dell-5420",
+                        name: "Dell Latitude 5420",
+                        price: "₹24,000",
+                        oldPrice: "₹27,000",
+                        category: "Business Laptops",
+                        image: "images/dell_latitude_5420_1.jpg",
+                        badge: "Neat & Clean",
+                        specs: "Intel Core i5 (11th Gen) / 8GB RAM / 256GB SSD / Solid Silver Body",
+                        description: "Classic Computers par available hai Dell Latitude 5420, jo ek solid aur premium silver body ke sath aata hai. Agar aapko fast processing, smooth multitasking aur reliable battery backup chahiye, toh ye latest 11th Generation laptop aapke liye ek perfect aur budget-friendly choice hai."
+                    };
+                    inventory.splice(1, 0, dell);
+                    localStorage.setItem("classic_computers_inventory", JSON.stringify(inventory));
+                }
+
                 const container = document.getElementById("inventory-grid-container");
                 if (!container || inventory.length === 0) return;
 
