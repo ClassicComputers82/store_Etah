@@ -132,6 +132,43 @@
 </head>
 <body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container grid-pattern min-h-screen relative pb-xl">
 
+<!-- Admin Login View -->
+<div id="login-view" class="flex min-h-screen items-center justify-center p-gutter relative overflow-hidden bg-black">
+    <!-- Neon blobs -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-fixed-dim/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary-fixed-dim/5 rounded-full blur-[120px] pointer-events-none"></div>
+    
+    <div class="glass-card max-w-md w-full p-lg rounded-xl border border-white/10 space-y-md shadow-[0_0_50px_rgba(0,243,255,0.15)] relative overflow-hidden">
+        <!-- Glowing ceiling indicator line -->
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary-fixed-dim to-transparent"></div>
+        
+        <div class="flex flex-col items-center text-center space-y-sm">
+            <div class="w-16 h-16 rounded-full bg-black/50 border border-white/10 flex items-center justify-center shadow-[0_0_20px_rgba(0,243,255,0.3)]">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-3xl">lock</span>
+            </div>
+            <div>
+                <h1 class="font-headline-md text-2xl text-on-surface font-semibold tracking-tight">Admin Gateway</h1>
+                <p class="font-label-spec text-xs text-outline uppercase tracking-widest mt-xs">RESTRICTED ACCESS NODE</p>
+            </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleAdminLogin(event)" class="space-y-md pt-sm">
+            <div class="space-y-xs">
+                <label class="font-label-spec text-xs text-outline block" for="auth-code">Authorization Code</label>
+                <input id="auth-code" required class="w-full bg-black/50 border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-center tracking-widest text-base placeholder:text-outline/30 focus:outline-none transition-all duration-300" placeholder="••••••••" type="password" autofocus/>
+                <p id="login-error" class="text-error text-xs font-label-spec text-center hidden uppercase tracking-wider pt-xs">Access Denied: Invalid Security Key</p>
+            </div>
+            
+            <button type="submit" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-caps text-label-caps font-bold transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,243,255,0.5)] hover:bg-[#6ff6ff] rounded flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined text-lg">vpn_key</span>
+                AUTHENTICATE TERMINAL
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="dashboard-view" class="hidden">
+
 <!-- Top Navigation Bar -->
 <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,243,255,0.15)] transition-all duration-300 ease-out">
     <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
@@ -150,6 +187,9 @@
             <a class="font-label-spec text-label-spec uppercase tracking-wider text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1" href="admin.html">Admin Portal</a>
         </div>
         <div class="flex items-center gap-md">
+            <button onclick="logoutAdmin()" class="px-md py-sm border border-error/50 text-error font-label-caps text-label-caps rounded hover:bg-error/10 hover:border-error transition-all">
+                Terminate Session
+            </button>
             <button onclick="window.location.href='inventory.html'" class="px-md py-sm border border-primary-fixed-dim text-primary-fixed-dim font-label-caps text-label-caps rounded hover:bg-primary-fixed-dim/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all duration-300">
                 Exit Admin
             </button>
@@ -271,6 +311,10 @@
                     <input id="prod-specs" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. i5 8th Gen / 8GB RAM / 256GB SSD" type="text"/>
                 </div>
                 <div>
+                    <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-features">Key Features (separated by /) *</label>
+                    <input id="prod-features" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="e.g. Full HD IPS Display / Backlit Keyboard / Windows 11 Pro" type="text"/>
+                </div>
+                <div>
                     <label class="font-label-spec text-xs text-outline block mb-xs" for="prod-desc">Full Description *</label>
                     <textarea id="prod-desc" required rows="3" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm placeholder:text-outline/50" placeholder="Enter detailed description, features, and warranty information..."></textarea>
                 </div>
@@ -375,6 +419,10 @@
                 <input id="edit-prod-specs" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
             </div>
             <div>
+                <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-features">Key Features (separated by /) *</label>
+                <input id="edit-prod-features" required class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm" type="text"/>
+            </div>
+            <div>
                 <label class="font-label-spec text-xs text-outline block mb-xs" for="edit-prod-desc">Full Description *</label>
                 <textarea id="edit-prod-desc" required rows="4" class="w-full bg-surface-container border border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-body-md py-sm px-sm rounded text-sm"></textarea>
             </div>
@@ -395,7 +443,9 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
         <div class="flex flex-col gap-sm">
             <span class="font-headline-sm text-headline-sm text-on-surface">CLASSIC COMPUTERS</span>
-            <p class="font-label-spec text-label-spec text-on-surface-variant">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+            <p class="font-label-spec text-label-spec text-on-surface-variant">Mobile Market, Near Bus Stand, Etah, Uttar Pradesh</p>
+            <p class="font-label-spec text-label-spec text-primary-fixed-dim">Sale of Premium Refurbished Laptops &amp; Complete Laptop Repair Services.</p>
+            <p class="font-label-spec text-label-spec text-on-surface-variant mt-xs">© 2026 CLASSIC COMPUTERS. ALL RIGHTS RESERVED.</p>
         </div>
         <div class="flex flex-col gap-xs">
             <h4 class="font-label-caps text-label-caps text-primary mb-base">NAVIGATE</h4>
@@ -419,6 +469,7 @@
         </div>
     </div>
 </footer>
+</div>
 
 <!-- Admin Console Logic -->
 <script>
@@ -509,7 +560,18 @@
             image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLqSHJ6Z-zy663HmbjxRVMRsP7gtbmt-5dT51k07FP_4fOas5fo7kyX0kp371EDUtB2NLnXXbgY6HdKNzzziGj6kbGT7sI160IfK5zdKNsudGt4nmtiDH_ogsdMVQ9WcuAsBEIsRxlTrpaXa0-vBex9E6TnnYNvmIenivF_LpNlHMa9DN40BXUMFZuCSewpZCUtqxvVA0lJ7WcbbZ3Sppz_xxyGYDTczK36dJGSx4hGp6UGRvvj7n1ZHVfQLLS_xlm5dGFBehL5Yc",
             badge: "Display",
             specs: "49\" OLED Curved Panel / 0.03ms GTG Speed / 100% DCI-P3 Color",
-            description: "A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula."
+            description: "A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula. Immersive 32:9 aspect ratio provides seamless panoramic workspace for financial analysts and simulation enthusiasts."
+        },
+        {
+            id: "prod-hp-840g5-optane",
+            name: "HP EliteBook 840 G5 (Optane Edition)",
+            price: "₹1,08,999",
+            oldPrice: "",
+            category: "Business Laptops",
+            image: "images/hp_elitebook_optane_1.png",
+            badge: "New Retail Box",
+            specs: "Intel Core i5 (8th Gen) / 8GB DDR4 RAM / 32GB Optane + 256GB SSD / Bang & Olufsen Premium Audio",
+            description: "The HP EliteBook 840 G5 featuring Intel Optane Memory combines the speed of SSD storage with smart cache acceleration. Crafted with a premium aluminum chassis and collaboration-focused features, it is the ultimate productivity driver for modern business terminals."
         }
     ];
 
@@ -517,18 +579,51 @@
 
     // Initialize & Load from localStorage
     function initConsole() {
+        if (sessionStorage.getItem("admin_authenticated") === "true") {
+            showDashboard();
+        } else {
+            showLogin();
+        }
+    }
+
+    function showLogin() {
+        document.getElementById("login-view").classList.remove("hidden");
+        document.getElementById("login-view").classList.add("flex");
+        document.getElementById("dashboard-view").classList.add("hidden");
+    }
+
+    function showDashboard() {
+        document.getElementById("login-view").classList.add("hidden");
+        document.getElementById("login-view").classList.remove("flex");
+        document.getElementById("dashboard-view").classList.remove("hidden");
+        
+        loadInventoryData();
+    }
+
+    function handleAdminLogin(event) {
+        event.preventDefault();
+        const code = document.getElementById("auth-code").value;
+        if (code === "classic") {
+            sessionStorage.setItem("admin_authenticated", "true");
+            document.getElementById("login-error").classList.add("hidden");
+            showDashboard();
+        } else {
+            document.getElementById("login-error").classList.remove("hidden");
+            document.getElementById("auth-code").value = "";
+            document.getElementById("auth-code").focus();
+        }
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem("admin_authenticated");
+        window.location.reload();
+    }
+
+    function loadInventoryData() {
         const stored = localStorage.getItem("classic_computers_inventory");
         if (stored) {
             try {
                 inventory = JSON.parse(stored);
-                // Auto-inject Dell Latitude 5420 if not present
-                if (!inventory.some(p => p.id === "prod-dell-5420")) {
-                    const dell = defaultInventory.find(p => p.id === "prod-dell-5420");
-                    if (dell) {
-                        inventory.splice(1, 0, dell); // Insert after flagship
-                        saveToLocalStorage();
-                    }
-                }
             } catch (e) {
                 inventory = [...defaultInventory];
             }
@@ -546,7 +641,7 @@
 
     function updateStats() {
         document.getElementById("stat-total").innerText = inventory.length;
-        const flagshipCount = inventory.filter(p => p.badge.toLowerCase().includes("flagship") || p.id.includes("flagship")).length;
+        const flagshipCount = inventory.filter(p => p.badge.toLowerCase().includes("flagship") || String(p.id).includes("flagship")).length;
         document.getElementById("stat-flagship").innerText = flagshipCount;
         document.getElementById("row-count").innerText = `${inventory.length} active database rows`;
     }
@@ -557,7 +652,8 @@
 
         const filtered = inventory.filter(prod => {
             const q = filterQuery.toLowerCase();
-            return prod.name.toLowerCase().includes(q) || prod.category.toLowerCase().includes(q) || prod.specs.toLowerCase().includes(q);
+            const specsStr = Array.isArray(prod.specs) ? prod.specs.join(" / ") : (prod.specs || "");
+            return prod.name.toLowerCase().includes(q) || prod.category.toLowerCase().includes(q) || specsStr.toLowerCase().includes(q);
         });
 
         filtered.forEach(prod => {
@@ -566,12 +662,12 @@
             tr.innerHTML = `
                 <td class="p-sm w-16">
                     <div class="w-12 h-12 bg-surface-container rounded overflow-hidden border border-white/10 flex items-center justify-center">
-                        <img alt="${prod.name}" src="${prod.image}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='images/hp_elitebook_840_g5_1.jpg';" />
+                        <img alt="${prod.name}" src="${prod.image || prod.img || 'images/hp_elitebook_840_g5_1.jpg'}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='images/hp_elitebook_840_g5_1.jpg';" />
                     </div>
                 </td>
                 <td class="p-sm">
                     <div class="font-headline-md text-base text-on-surface font-semibold">${prod.name}</div>
-                    <div class="text-xs text-outline max-w-xs truncate">${prod.specs}</div>
+                    <div class="text-xs text-outline max-w-xs truncate">${Array.isArray(prod.specs) ? prod.specs.join(" / ") : (prod.specs || "")}</div>
                 </td>
                 <td class="p-sm">
                     <span class="px-sm py-[2px] bg-surface-container text-secondary border border-outline-variant rounded font-label-spec text-xs">${prod.category}</span>
@@ -603,6 +699,12 @@
 
     function addProduct(event) {
         event.preventDefault();
+        const imgVal = document.getElementById("prod-image").value;
+        const specsVal = document.getElementById("prod-specs").value;
+        const specsArr = specsVal.split("/").map(s => s.trim()).filter(Boolean);
+        const featuresVal = document.getElementById("prod-features").value;
+        const featuresArr = featuresVal.split("/").map(s => s.trim()).filter(Boolean);
+
         const newProd = {
             id: "custom-" + Date.now(),
             name: document.getElementById("prod-name").value,
@@ -610,8 +712,10 @@
             oldPrice: document.getElementById("prod-old-price").value,
             category: document.getElementById("prod-category").value,
             badge: document.getElementById("prod-badge").value,
-            image: document.getElementById("prod-image").value,
-            specs: document.getElementById("prod-specs").value,
+            image: imgVal,
+            img: imgVal,
+            specs: specsArr,
+            features: featuresArr.length > 0 ? featuresArr : specsArr,
             description: document.getElementById("prod-desc").value
         };
 
@@ -624,9 +728,9 @@
     }
 
     function deleteProduct(id) {
-        const item = inventory.find(p => p.id === id);
+        const item = inventory.find(p => String(p.id) === String(id));
         if (confirm(`CRITICAL ACTION: Are you sure you want to delete "${item ? item.name : id}" from the inventory database?`)) {
-            inventory = inventory.filter(p => p.id !== id);
+            inventory = inventory.filter(p => String(p.id) !== String(id));
             saveToLocalStorage();
             renderTable();
             updateStats();
@@ -634,7 +738,7 @@
     }
 
     function openEditModal(id) {
-        const prod = inventory.find(p => p.id === id);
+        const prod = inventory.find(p => String(p.id) === String(id));
         if (!prod) return;
 
         document.getElementById("edit-prod-id").value = prod.id;
@@ -643,9 +747,10 @@
         document.getElementById("edit-prod-old-price").value = prod.oldPrice || "";
         document.getElementById("edit-prod-category").value = prod.category;
         document.getElementById("edit-prod-badge").value = prod.badge;
-        document.getElementById("edit-prod-image").value = prod.image;
-        document.getElementById("edit-prod-specs").value = prod.specs;
-        document.getElementById("edit-prod-desc").value = prod.description;
+        document.getElementById("edit-prod-image").value = prod.image || prod.img || "";
+        document.getElementById("edit-prod-specs").value = Array.isArray(prod.specs) ? prod.specs.join(" / ") : (prod.specs || "");
+        document.getElementById("edit-prod-features").value = Array.isArray(prod.features) ? prod.features.join(" / ") : (Array.isArray(prod.specs) ? prod.specs.join(" / ") : (prod.specs || ""));
+        document.getElementById("edit-prod-desc").value = prod.description || "";
 
         const modal = document.getElementById("edit-modal");
         modal.classList.remove("hidden");
@@ -661,8 +766,14 @@
     function saveEditProduct(event) {
         event.preventDefault();
         const id = document.getElementById("edit-prod-id").value;
-        const index = inventory.findIndex(p => p.id === id);
+        const index = inventory.findIndex(p => String(p.id) === String(id));
         if (index === -1) return;
+
+        const imgVal = document.getElementById("edit-prod-image").value;
+        const specsVal = document.getElementById("edit-prod-specs").value;
+        const specsArr = specsVal.split("/").map(s => s.trim()).filter(Boolean);
+        const featuresVal = document.getElementById("edit-prod-features").value;
+        const featuresArr = featuresVal.split("/").map(s => s.trim()).filter(Boolean);
 
         inventory[index] = {
             id: id,
@@ -671,8 +782,10 @@
             oldPrice: document.getElementById("edit-prod-old-price").value,
             category: document.getElementById("edit-prod-category").value,
             badge: document.getElementById("edit-prod-badge").value,
-            image: document.getElementById("edit-prod-image").value,
-            specs: document.getElementById("edit-prod-specs").value,
+            image: imgVal,
+            img: imgVal,
+            specs: specsArr,
+            features: featuresArr.length > 0 ? featuresArr : specsArr,
             description: document.getElementById("edit-prod-desc").value
         };
 

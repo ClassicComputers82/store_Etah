@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products | CLASSIC_COMPUTE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#3a494b",
+                        "secondary-container": "#484949",
+                        "outline": "#849495",
+                        "tertiary": "#f6f8ff",
+                        "surface-container": "#1f1f1f",
+                        "primary-container": "#00f3ff",
+                        "tertiary-fixed": "#dde3ed",
+                        "primary-fixed-dim": "#00dce6",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#002022",
+                        "on-tertiary-fixed-variant": "#41474f",
+                        "surface-variant": "#353535",
+                        "primary-fixed": "#6ff6ff",
+                        "tertiary-container": "#d6dce6",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-container": "#006b71",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-on-surface": "#303030",
+                        "tertiary-fixed-dim": "#c1c7d1",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-container-highest": "#353535",
+                        "on-primary-fixed-variant": "#004f53",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-tint": "#00dce6",
+                        "on-tertiary": "#2b3139",
+                        "secondary": "#c6c6c6",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e2e2e2",
+                        "background": "#131313",
+                        "inverse-primary": "#00696f",
+                        "error-container": "#93000a",
+                        "on-secondary": "#2f3131",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "primary": "#e3fdff",
+                        "surface-bright": "#393939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#5a6169",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#161c23",
+                        "surface": "#131313",
+                        "on-primary": "#00373a",
+                        "on-secondary-container": "#b8b8b8",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["Sora"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-md": ["Sora"],
+                        "label-spec": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-spec": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(31, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: all 0.3s ease-out;
+        }
+        .glass-card:hover {
+            border-color: #00dce6;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            transform: translateY(-4px);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+        .grid-pattern {
+            background-image: linear-gradient(#010409 1px, transparent 1px), linear-gradient(90deg, #010409 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(0,243,255,0.1)] transition-all duration-300 ease-out">
+<div class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary-fixed-dim">
+                CLASSIC_COMPUTE
+            </div>
+<div class="hidden md:flex items-center space-x-lg">
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-body-md" href="#">Showroom</a>
+<a class="text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1 font-body-md" href="#">Inventory</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-body-md" href="#">Benchmarks</a>
+<a class="text-on-surface-variant hover:text-primary-fixed transition-colors font-body-md" href="#">Support</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-sm py-xs border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-spec font-label-spec w-48 placeholder:text-outline" placeholder="Search Inventory..." type="text"/>
+</div>
+<button class="bg-primary-fixed-dim text-on-primary-fixed px-md py-xs font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)]">
+                    Partner Login
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 min-h-screen grid-pattern relative overflow-hidden">
+<!-- Hero / Filter Section -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop mb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary-fixed-dim uppercase mb-xs">Inventory</h1>
+<p class="font-label-spec text-label-spec text-outline max-w-xl">
+                        [ Accessing secure wholesale database... ] Browse our current stock of high-performance computing hardware. Filtering by technical specification and enterprise category.
+                    </p>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs bg-primary-container text-on-primary-container font-label-spec text-label-spec border border-primary-container">All Systems</button>
+<button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors">Gaming Laptops</button>
+<button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors">Business Laptops</button>
+<button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors">Student Laptops</button>
+<button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors">Accessories</button>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter pb-xl">
+<!-- Product Card 1: Gaming -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Gaming Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end gaming laptop with a futuristic, angular design sits on a reflective black glass surface. The keyboard glows with a deep cyan RGB backlight, casting light onto the matte obsidian chassis. In the background, subtle geometric grid lines and a dark tech-showroom atmosphere reinforce a premium, high-performance aesthetic. The lighting is cinematic, highlighting the sharp edges and metallic finish of the device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjHjqceMPipfyVjbO8aFlMtiULv0jxfDy2pyWxs24TQfR4IVD4xtSxy8FaHG_lbqEuTt83QMOVXIwh6TOf1Dl__wS7KqYNd7yyjI8G6LQnk09TSjPhrnv8XXz13Qjl5LyPiZXPoyNSa7gosNd_ukoTZorx2KU4Gkv6itjkcM4DsZyl6tJxsYvF4Emi4DhyscSQALFJe3zj0nQsHkx2F6wKVXqMeo50kUYuu-0Wrtlw3RnDlrDUKVpZz0Jv8G5FyoMLrLjp3ILEihE"/>
+<div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px]">
+<span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">In Stock</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">VALKYRIE-G9</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$2,499.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Gaming Laptops</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">memory</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">RTX 4090 / 32GB RAM</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">developer_board</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">i9-13980HX Processor</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">screenshot</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">17.3" 240Hz QHD Display</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)]">
+                    BUY NOW
+                </button>
+</div>
+<!-- Product Card 2: Business -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Business Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sleek, ultra-thin professional business laptop in brushed titanium finish resting on a minimalist desk. The screen displays complex financial data visualizations in a clean, high-contrast dark mode UI. The setting is a sophisticated modern office with soft ambient lighting and blurred architectural details in the background. The overall mood is one of technical authority and silent efficiency, using a palette of silver, gray, and deep obsidian." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa_mGSNZv4WQ8E9vUQnoSzWSnNtiniOqSivU3jex6RfGxqHFI9RdEZFafzHVJmdy2WxRwffeRmBPKN9JEcQXzxd-uH5VDAmN2GxsI0cVsu-jBszxsOFDqQjnmigDyyEWm1V3Gm0NopQoQ6GK2P7QdpaeFHbHoatnzxXcYZxN8dgYV_ZpPbEuDUSHJHLSFgUUA1O7X723vcVkENSE1wRzdbO_8oxfCKkYffni5F8uFqm-lxFOUA4uxzhn2r2jUnG-vQT5b9eR-od1E"/>
+<div class="absolute top-sm right-sm bg-background/80 border border-secondary px-sm py-[2px]">
+<span class="font-label-spec text-[10px] text-secondary uppercase tracking-widest">Enterprise</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">ZENITH X1</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$1,850.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Business Laptops</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">shield</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">Enterprise Security Suite</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">battery_full</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">22 Hour Runtime</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">weight</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">1.1kg Carbon Chassis</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-primary-fixed-dim text-primary-fixed-dim py-sm font-label-spec text-label-spec transition-all duration-300 hover:bg-primary-fixed-dim/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.2)]">
+                    BUY NOW
+                </button>
+</div>
+<!-- Product Card 3: Student -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Student Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, minimalist student laptop with a clean white and silver design shown in a bright, modern learning environment. The device is open, featuring a crisp display with educational software interfaces. Soft natural light flows into the scene, creating a sense of clarity and focus. The aesthetic is futuristic yet approachable, with a color palette emphasizing clean whites, soft grays, and subtle cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJxKx4bgxV17NJHfW7wAUtUYfXI2UjmvWKyJ7sv17wCui-_Rzvb6lXcPGc1Jv3vjZf2TS4PlrDm_U-sYVfETlIVMnKY2UUc5iGk0p8A_m82MZjQlvDKHhk8HDe-UNFt63Y5MfuTJQ9c3WmpHNfMf88oZt5rZ6ogTwErAmonU4dfmURBubVLLWcbowv1IiaiAq1Y9OugjIaM7iT_3RGjDu0JhyK3WBit9R90_gw-52GUOtuzMjAQlNMFGtZ2yjGx4M3JGvGbPb7lQ0"/>
+<div class="absolute top-sm right-sm bg-background/80 border border-outline px-sm py-[2px]">
+<span class="font-label-spec text-[10px] text-outline uppercase tracking-widest">Education</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">NEXUS BOOK</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$999.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Student Laptops</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">keyboard</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">Silent Mechanical Keys</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">cloud</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">1TB Cloud Integration</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">schedule</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">High-Efficiency Chip</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim">
+                    BUY NOW
+                </button>
+</div>
+<!-- Product Card 4: Accessories -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Accessories" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of a high-performance mechanical gaming keyboard with semi-transparent keycaps. A vibrant neon cyan glow emanates from beneath each key, reflecting off a polished black glass surface. The surrounding environment is dark and technical, featuring blurred digital circuitry patterns. The image focuses on the high-tech texture and craftsmanship of the hardware, conveying a sense of precision and advanced engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVdK5V_hF0JlRgockgzpeX4gngwFDFg3nsWiqPyVmw35XRDfLI0UEDPGchM38L4lopAAGI9lI7vSf1gqnoCPxq3szTyWQZbAZ9nzNhWHF72zqGqAAFXhz91fWUEWRUvpkcdXoQqHODcroqBDEDPSnwbyob0bipV-zRqnd3T-CX4RjWDsLB1JgsS30XhX-F6AeyajnkjT89jDhTICd8lNpwej6aoktv0gMSMBWn7OFELPcCC2XO_FUBQXfSOJnWlhKk4m3pQnge5Us"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">APEX CORE MK.1</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$199.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Accessories</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">bolt</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">0.1ms Response Time</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">palette</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">ARGB Custom Sync</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">settings</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">Optical Switches</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim">
+                    BUY NOW
+                </button>
+</div>
+<!-- Product Card 5: Workstation -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Workstation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A powerful creative workstation laptop featured in a dark, high-tech design studio. The screen is vibrant, displaying high-resolution 3D rendering software with complex models. The studio is lit with subtle cyan and purple accents, creating a moody, professional atmosphere. The laptop's magnesium alloy body is visible, showing off its premium construction and high-performance cooling vents. The lighting emphasizes the technical precision and creative power of the system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGuQFKcygLZvQNeKmtHgwyEr0hj6RX0VNjnz0bpDj5AnVwVbCyZGRjgKLkIqJdE9zE6IGimJrGLEX9R2k4DDzu-XKCkrU_h2sgZ9fHWkm1UoV34Qw8Phr3yMXt6fPXSvesDGaTC4teGTOAStaDkOq3wa9I0VC8H7oa6PZvRbdI_SnJmcYO4uRjoWVtsqAAhRNkpcRT7qgz5_BnzfDK3GzAs49AZp9Jun4nMWTn8cmm5GtBxT-pxKcy8vt1S2BtjJZy7VpY-7SHq6Y"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">TITAN PRO 16</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$3,200.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Creative Laptops</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">auto_videocam</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">8K Video Encode Ready</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">grid_view</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">64GB DDR5 Memory</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">view_in_ar</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">RT Core Optimized</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim">
+                    BUY NOW
+                </button>
+</div>
+<!-- Product Card 6: External Display -->
+<div class="glass-card p-md flex flex-col h-full group">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5">
+<img alt="Display" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula, creating a cinematic and immersive experience. The monitor is mounted in a dark tech showroom with subtle grid patterns on the walls. The lighting is low-key, with the screen providing the primary source of illumination, casting a soft cyan glow over a minimalist desk setup. The overall style is futuristic and high-end, focusing on high-fidelity visuals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqSHJ6Z-zy663HmbjxRVMRsP7gtbmt-5dT51k07FP_4fOas5fo7kyX0kp371EDUtB2NLnXXbgY6HdKNzzziGj6kbGT7sI160IfK5zdKNsudGt4nmtiDH_ogsdMVQ9WcuAsBEIsRxlTrpaXa0-vBex9E6TnnYNvmIenivF_LpNlHMa9DN40BXUMFZuCSewpZCUtqxvVA0lJ7WcbbZ3Sppz_xxyGYDTczK36dJGSx4hGp6UGRvvj7n1ZHVfQLLS_xlm5dGFBehL5Yc"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">HORIZON ULTRA</h3>
+<span class="font-label-spec text-headline-md text-primary-fixed-dim">$749.00</span>
+</div>
+<p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Accessories</p>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">aspect_ratio</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">49" OLED Curved Panel</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">speed</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">0.03ms GTG Speed</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">waves</span>
+<span class="font-label-spec text-label-spec text-on-surface-variant">100% DCI-P3 Color</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim">
+                    BUY NOW
+                </button>
+</div>
+</section>
+<!-- Newsletter / Wholesale CTA -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop mb-xl">
+<div class="glass-card p-xl flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/5 pointer-events-none"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">PARTNER NETWORK ACCESS</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg">
+                    Wholesale buyers receive exclusive pricing on bulk hardware orders. Register your business terminal for direct API access and priority stock allocation.
+                </p>
+<div class="flex flex-col sm:flex-row gap-md w-full max-w-lg">
+<input class="flex-grow bg-surface-container-low border-b border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-label-spec py-md px-sm" placeholder="Terminal Email Address" type="email"/>
+<button class="bg-primary-fixed-dim text-on-primary-fixed px-lg py-md font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] whitespace-nowrap">
+                        INITIALIZE ACCESS
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-lg mt-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-sm text-headline-sm text-on-surface mb-md">
+                    CLASSIC_COMPUTE
+                </div>
+<p class="font-label-spec text-label-spec text-outline uppercase leading-relaxed">
+                    © 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.
+                </p>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Operations</span>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Support</span>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Hardware Warranty</a>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Technical Logs</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Developers</span>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+<a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Git Repository</a>
+</div>
+</div>
+</footer>
+</body></html>

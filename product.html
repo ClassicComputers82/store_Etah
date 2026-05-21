@@ -170,7 +170,7 @@
         <div class="lg:col-span-7 space-y-md">
             <!-- Main Display Image -->
             <div class="glass-card aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/10 relative group flex items-center justify-center bg-surface-container/30 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
-                <img id="main-product-image" alt="Product Display" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" src="https://via.placeholder.com/800x600" onerror="this.onerror=null; this.src='images/hp_elitebook_840_g5_1.jpg';" />
+                <img id="main-product-image" alt="Product Display" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" src="https://via.placeholder.com/800x600?text=Loading..." onerror="this.onerror=null; this.src='https://via.placeholder.com/800x600?text=Image+Not+Found';" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-md right-md bg-background/80 border border-primary-fixed-dim px-md py-xs rounded-full backdrop-blur-md font-label-spec text-xs text-primary-fixed-dim uppercase tracking-widest shadow-[0_0_15px_rgba(0,243,255,0.3)]" id="product-badge">
                     IN STOCK
@@ -250,7 +250,9 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
         <div class="flex flex-col gap-sm">
             <span class="font-headline-sm text-headline-sm text-on-surface">CLASSIC COMPUTERS</span>
-            <p class="font-label-spec text-label-spec text-on-surface-variant">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+            <p class="font-label-spec text-label-spec text-on-surface-variant">Mobile Market, Near Bus Stand, Etah, Uttar Pradesh</p>
+            <p class="font-label-spec text-label-spec text-primary-fixed-dim">Sale of Premium Refurbished Laptops &amp; Complete Laptop Repair Services.</p>
+            <p class="font-label-spec text-label-spec text-on-surface-variant mt-xs">© 2026 CLASSIC COMPUTERS. ALL RIGHTS RESERVED.</p>
         </div>
         <div class="flex flex-col gap-xs">
             <h4 class="font-label-caps text-label-caps text-primary mb-base">NAVIGATE</h4>
@@ -284,7 +286,7 @@
             price: "₹23,500",
             oldPrice: "₹25,500",
             category: "Business Laptops",
-            image: "images/hp_elitebook_840_g5_1.jpg",
+            image: "./images/hp_elitebook_840_g5_1.jpg",
             badge: "Flagship Deal",
             specs: "Intel Core i5 (8th Gen) / 8GB RAM / 256GB SSD / Ultra Slim Metal Body",
             description: "Apne kaam aur daily tasks ko fast aur stylish banayein HP EliteBook 840 G5 ke sath. Ek premium, ultra-slim design aur durable metal body ke sath aane wala ye laptop professionals, students aur business use ke liye ek perfect choice hai. 'Like New' condition mein available ye refurbished laptop aapko naye jaisi performance deta hai."
@@ -295,7 +297,7 @@
             price: "₹24,000",
             oldPrice: "₹27,000",
             category: "Business Laptops",
-            image: "images/dell_latitude_5420_1.jpg",
+            image: "./images/dell_latitude_5420_1.jpg",
             badge: "Neat & Clean",
             specs: "Intel Core i5 (11th Gen) / 8GB RAM / 256GB SSD / Solid Silver Body",
             description: "Classic Computers par available hai Dell Latitude 5420, jo ek solid aur premium silver body ke sath aata hai. Agar aapko fast processing, smooth multitasking aur reliable battery backup chahiye, toh ye latest 11th Generation laptop aapke liye ek perfect aur budget-friendly choice hai. Yeh ekdum neat aur clean condition mein hai, jo bilkul naye jaisi feel deta hai."
@@ -365,6 +367,17 @@
             badge: "Display",
             specs: "49\" OLED Curved Panel / 0.03ms GTG Speed / 100% DCI-P3 Color",
             description: "A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula. Immersive 32:9 aspect ratio provides seamless panoramic workspace for financial analysts and simulation enthusiasts."
+        },
+        {
+            id: "prod-hp-840g5-optane",
+            name: "HP EliteBook 840 G5 (Optane Edition)",
+            price: "₹1,08,999",
+            oldPrice: "",
+            category: "Business Laptops",
+            image: "./images/hp_elitebook_optane_1.png",
+            badge: "New Retail Box",
+            specs: "Intel Core i5 (8th Gen) / 8GB DDR4 RAM / 32GB Optane + 256GB SSD / Bang & Olufsen Premium Audio",
+            description: "The HP EliteBook 840 G5 featuring Intel Optane Memory combines the speed of SSD storage with smart cache acceleration. Crafted with a premium aluminum chassis and collaboration-focused features, it is the ultimate productivity driver for modern business terminals."
         }
     ];
 
@@ -386,15 +399,15 @@
         }
 
         // Find matching product
-        currentProduct = inventory.find(p => p.id === prodId) || inventory[0];
+        currentProduct = inventory.find(p => String(p.id) === String(prodId)) || inventory[0];
 
         // Populate Basic Details
-        document.getElementById("breadcrumb-category").innerText = `INVENTORY / ${currentProduct.category.toUpperCase()}`;
-        document.getElementById("product-title").innerText = currentProduct.name;
-        document.getElementById("product-price").innerText = currentProduct.price;
-        document.getElementById("product-category-tag").innerText = currentProduct.category;
-        document.getElementById("product-badge").innerText = currentProduct.badge;
-        document.getElementById("product-description").innerText = currentProduct.description;
+        document.getElementById("breadcrumb-category").innerText = `INVENTORY / ${(currentProduct.category || '').toUpperCase()}`;
+        document.getElementById("product-title").innerText = currentProduct.name || '';
+        document.getElementById("product-price").innerText = currentProduct.price || '';
+        document.getElementById("product-category-tag").innerText = currentProduct.category || '';
+        document.getElementById("product-badge").innerText = currentProduct.badge || '';
+        document.getElementById("product-description").innerText = currentProduct.description || '';
 
         if (currentProduct.oldPrice) {
             document.getElementById("product-old-price").innerText = currentProduct.oldPrice;
@@ -405,20 +418,30 @@
         }
 
         // Setup Image Gallery
-        let images = [currentProduct.image];
-        if (currentProduct.id === "prod-dell-5420") {
+        const productMainImage = currentProduct.image || currentProduct.img || './images/hp_elitebook_840_g5_1.jpg';
+        let images = [productMainImage];
+        const currentProductIdStr = String(currentProduct.id);
+        if (currentProductIdStr === "prod-dell-5420") {
             images = [
-                "images/dell_latitude_5420_1.jpg",
-                "images/dell_latitude_5420_2.jpg",
-                "images/dell_latitude_5420_3.jpg",
-                "images/dell_latitude_5420_4.jpg",
-                "images/dell_latitude_5420_5.jpg"
+                "./images/dell_latitude_5420_1.jpg",
+                "./images/dell_latitude_5420_2.jpg",
+                "./images/dell_latitude_5420_3.jpg",
+                "./images/dell_latitude_5420_4.jpg",
+                "./images/dell_latitude_5420_5.jpg"
             ];
-        } else if (currentProduct.id === "flagship-1") {
+        } else if (currentProductIdStr === "flagship-1" || currentProductIdStr === "1") {
             images = [
-                "images/hp_elitebook_840_g5_1.jpg",
-                "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80",
-                "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
+                "./images/hp_elitebook_840_g5_1.jpg",
+                "./images/hp_elitebook_840_g5_2.jpg",
+                "./images/hp_elitebook_840_g5_3.jpg",
+                "./images/hp_elitebook_840_g5_4.jpg",
+                "./images/hp_elitebook_840_g5_5.jpg"
+            ];
+        } else if (currentProductIdStr === "prod-hp-840g5-optane" || currentProductIdStr === "4") {
+            images = [
+                "./images/hp_elitebook_optane_1.png",
+                "./images/hp_elitebook_optane_2.png",
+                "./images/hp_elitebook_optane_3.png"
             ];
         } else {
             // Add placeholder extra angles for generic products
@@ -428,6 +451,10 @@
 
         // Set Main Image
         const mainImg = document.getElementById("main-product-image");
+        mainImg.onerror = function() {
+            this.onerror = null;
+            this.src = "https://via.placeholder.com/800x600?text=Image+Not+Found";
+        };
         mainImg.src = images[0];
 
         // Render Thumbnails
@@ -436,10 +463,14 @@
         images.forEach((imgSrc, idx) => {
             const thumb = document.createElement("div");
             thumb.className = `glass-card aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all duration-300 hover:scale-105 ${idx === 0 ? 'border-primary-fixed-dim ring-2 ring-primary-fixed-dim/50' : 'border-white/10 opacity-60 hover:opacity-100'}`;
-            thumb.innerHTML = `<img alt="Thumbnail ${idx+1}" src="${imgSrc}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='images/hp_elitebook_840_g5_1.jpg';"/>`;
+            thumb.innerHTML = `<img alt="Thumbnail ${idx+1}" src="${imgSrc}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=No+Image';"/>`;
             thumb.onclick = () => {
                 mainImg.style.opacity = 0;
                 setTimeout(() => {
+                    mainImg.onerror = function() {
+                        this.onerror = null;
+                        this.src = "https://via.placeholder.com/800x600?text=Image+Not+Found";
+                    };
                     mainImg.src = imgSrc;
                     mainImg.style.opacity = 1;
                 }, 200);
@@ -455,7 +486,12 @@
         // Setup Specifications Grid
         const specsGrid = document.getElementById("specs-grid");
         specsGrid.innerHTML = "";
-        const specItems = currentProduct.specs.split(" / ");
+        
+        const specItems = Array.isArray(currentProduct.specs) 
+            ? currentProduct.specs 
+            : typeof currentProduct.specs === 'string'
+                ? currentProduct.specs.split(" / ")
+                : [];
         
         const icons = ["memory", "storage", "laptop_mac", "battery_charging_full", "speed", "verified"];
         specItems.forEach((spec, idx) => {
@@ -479,7 +515,7 @@
             card.onclick = () => window.location.href = `product.html?id=${rec.id}`;
             card.innerHTML = `
                 <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded-xl">
-                    <img alt="${rec.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${rec.image}" onerror="this.onerror=null; this.src='images/hp_elitebook_840_g5_1.jpg';"/>
+                    <img alt="${rec.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${rec.image || rec.img || ''}" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Image+Not+Found';"/>
                     <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded-full">
                         <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">${rec.badge}</span>
                     </div>

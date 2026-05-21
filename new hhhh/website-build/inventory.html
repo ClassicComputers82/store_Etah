@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Inventory | Classic Computers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#3a494b",
+                        "secondary-container": "#484949",
+                        "outline": "#849495",
+                        "tertiary": "#f6f8ff",
+                        "surface-container": "#1f1f1f",
+                        "primary-container": "#00f3ff",
+                        "tertiary-fixed": "#dde3ed",
+                        "primary-fixed-dim": "#00dce6",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#002022",
+                        "on-tertiary-fixed-variant": "#41474f",
+                        "surface-variant": "#353535",
+                        "primary-fixed": "#6ff6ff",
+                        "tertiary-container": "#d6dce6",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-container": "#006b71",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-on-surface": "#303030",
+                        "tertiary-fixed-dim": "#c1c7d1",
+                        "surface-container-low": "#1b1b1b",
+                        "surface-container-highest": "#353535",
+                        "on-primary-fixed-variant": "#004f53",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-tint": "#00dce6",
+                        "on-tertiary": "#2b3139",
+                        "secondary": "#c6c6c6",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e2e2e2",
+                        "background": "#131313",
+                        "inverse-primary": "#00696f",
+                        "error-container": "#93000a",
+                        "on-secondary": "#2f3131",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "primary": "#e3fdff",
+                        "surface-bright": "#393939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#5a6169",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#161c23",
+                        "surface": "#131313",
+                        "on-primary": "#00373a",
+                        "on-secondary-container": "#b8b8b8",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-caps": ["Sora"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-md": ["Sora"],
+                        "label-spec": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-spec": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+        }
+        .glass-card {
+            background: rgba(31, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: all 0.3s ease-out;
+        }
+        .glass-card:hover {
+            border-color: #00dce6;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            transform: translateY(-4px);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+        .grid-pattern {
+            background-image: linear-gradient(#010409 1px, transparent 1px), linear-gradient(90deg, #010409 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(0,243,255,0.1)] transition-all duration-300 ease-out">
+    <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-[1440px] mx-auto">
+        <div class="flex items-center gap-xs">
+            <a href="index.html" class="font-headline-md text-headline-md tracking-tighter text-primary-fixed-dim hover:opacity-80 transition-opacity">CLASSIC COMPUTERS</a>
+        </div>
+        <div class="hidden md:flex gap-lg items-center">
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-primary-fixed-dim border-t-2 border-primary-fixed-dim pt-1" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="contact.html">Contact</a>
+            <a class="font-label-spec text-label-spec uppercase tracking-wider text-on-surface-variant hover:text-primary-fixed transition-colors" href="admin.html">Admin Portal</a>
+        </div>
+        <div class="flex items-center gap-md">
+            <div class="hidden lg:flex items-center bg-surface-container rounded-full px-sm py-xs border border-outline-variant">
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-label-spec font-label-spec w-48 placeholder:text-outline" placeholder="Search Inventory..." type="text"/>
+            </div>
+            <button onclick="window.location.href='contact.html'" class="px-md py-sm bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all duration-300">
+                Partner Login
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Main Content Canvas -->
+<main class="pt-32 min-h-screen grid-pattern relative overflow-hidden pb-xl">
+<!-- Hero / Filter Section -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop mb-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+        <div>
+            <h1 class="font-display-lg text-display-lg text-primary-fixed-dim uppercase mb-xs">Inventory</h1>
+            <p class="font-label-spec text-label-spec text-outline max-w-xl leading-relaxed">
+                [ SHOWROOM INVENTORY CATALOG ACTIVE ] Explore our premium collection of refurbished laptops, desktops, and computing accessories. Verified quality checks and unbeatable retail prices in Etah.
+            </p>
+        </div>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-sm">
+            <button class="px-md py-xs bg-primary-container text-on-primary-container font-label-spec text-label-spec border border-primary-container rounded">All Systems</button>
+            <button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors rounded">Gaming Laptops</button>
+            <button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors rounded">Business Laptops</button>
+            <button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors rounded">Student Laptops</button>
+            <button class="px-md py-xs bg-transparent text-on-surface-variant font-label-spec text-label-spec border border-outline-variant hover:border-primary-fixed transition-colors rounded">Accessories</button>
+        </div>
+    </div>
+</section>
+
+<!-- Product Grid -->
+<section id="inventory-grid-container" class="max-w-[1440px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-xl">
+    <!-- Featured Flagship Product: HP EliteBook 840 G5 -->
+    <div class="lg:col-span-3 glass-card p-lg rounded-xl mb-lg border-primary-fixed-dim/50 shadow-[0_0_30px_rgba(0,243,255,0.15)] overflow-hidden relative group">
+        <div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed px-md py-xs font-label-caps text-label-caps tracking-widest rounded-bl-lg shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+            FLAGSHIP REFURBISHED DEAL
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <!-- Gallery / Image Showcase -->
+            <div class="lg:col-span-6 space-y-sm">
+                <div class="aspect-[16/10] w-full bg-surface-container rounded-lg overflow-hidden border border-white/10 relative group/img">
+                    <img id="main-flagship-img" alt="HP EliteBook 840 G5 Main" class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" src="./images/hp_elitebook_840_g5_1.jpg" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-sm left-sm bg-black/80 px-sm py-xs rounded border border-primary-fixed-dim/30 backdrop-blur-md font-label-spec text-xs text-primary-fixed-dim">
+                        HP EliteBook 840 G5 • Like New Refurbished
+                    </div>
+                </div>
+                <!-- Thumbnails -->
+                <div class="grid grid-cols-5 gap-sm">
+                    <button onclick="document.getElementById('main-flagship-img').src='./images/hp_elitebook_840_g5_1.jpg'" class="aspect-square bg-surface-container rounded overflow-hidden border border-white/10 hover:border-primary-fixed-dim focus:border-primary-fixed-dim transition-all">
+                        <img alt="Thumb 1" class="w-full h-full object-cover" src="./images/hp_elitebook_840_g5_1.jpg" />
+                    </button>
+                    <button onclick="document.getElementById('main-flagship-img').src='./images/hp_elitebook_840_g5_2.jpg'" class="aspect-square bg-surface-container rounded overflow-hidden border border-white/10 hover:border-primary-fixed-dim focus:border-primary-fixed-dim transition-all">
+                        <img alt="Thumb 2" class="w-full h-full object-cover" src="./images/hp_elitebook_840_g5_2.jpg" />
+                    </button>
+                    <button onclick="document.getElementById('main-flagship-img').src='./images/hp_elitebook_840_g5_3.jpg'" class="aspect-square bg-surface-container rounded overflow-hidden border border-white/10 hover:border-primary-fixed-dim focus:border-primary-fixed-dim transition-all">
+                        <img alt="Thumb 3" class="w-full h-full object-cover" src="./images/hp_elitebook_840_g5_3.jpg" />
+                    </button>
+                    <button onclick="document.getElementById('main-flagship-img').src='./images/hp_elitebook_840_g5_4.jpg'" class="aspect-square bg-surface-container rounded overflow-hidden border border-white/10 hover:border-primary-fixed-dim focus:border-primary-fixed-dim transition-all">
+                        <img alt="Thumb 4" class="w-full h-full object-cover" src="./images/hp_elitebook_840_g5_4.jpg" />
+                    </button>
+                    <button onclick="document.getElementById('main-flagship-img').src='./images/hp_elitebook_840_g5_5.jpg'" class="aspect-square bg-surface-container rounded overflow-hidden border border-white/10 hover:border-primary-fixed-dim focus:border-primary-fixed-dim transition-all">
+                        <img alt="Thumb 5" class="w-full h-full object-cover" src="./images/hp_elitebook_840_g5_5.jpg" />
+                    </button>
+                </div>
+            </div>
+            <!-- Details & Specs -->
+            <div class="lg:col-span-6 space-y-md">
+                <div>
+                    <div class="flex items-center gap-sm mb-xs">
+                        <span class="px-sm py-xs bg-primary-container/20 text-primary-fixed-dim font-label-spec text-xs rounded border border-primary-fixed-dim/30 uppercase tracking-widest">Premium Refurbished</span>
+                        <span class="px-sm py-xs bg-surface-container text-secondary font-label-spec text-xs rounded border border-outline-variant uppercase tracking-widest">Business / Students</span>
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">HP EliteBook 840 G5</h2>
+                    <div class="flex items-baseline gap-sm mb-sm">
+                        <span class="font-headline-lg text-3xl text-primary-fixed-dim font-bold">₹23,500</span>
+                        <span class="font-label-spec text-lg text-outline line-through">₹25,500</span>
+                        <span class="font-label-spec text-xs text-primary-fixed-dim bg-primary-fixed-dim/10 px-sm py-xs rounded border border-primary-fixed-dim/20">SAVE ₹2,000</span>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Apne kaam aur daily tasks ko fast aur stylish banayein HP EliteBook 840 G5 ke sath. Ek premium, ultra-slim design aur durable metal body ke sath aane wala ye laptop professionals, students aur business use ke liye ek perfect choice hai. 'Like New' condition mein available ye refurbished laptop aapko naye jaisi performance deta hai, wo bhi aapke budget mein.
+                    </p>
+                </div>
+                <!-- Key Specifications Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm py-sm border-y border-outline-variant/50 font-label-spec text-xs">
+                    <div class="flex items-center gap-sm p-sm bg-surface-container-low rounded border border-white/5">
+                        <span class="material-symbols-outlined text-primary-fixed-dim text-lg">memory</span>
+                        <div>
+                            <span class="text-outline block text-[10px] uppercase">Processor</span>
+                            <span class="text-on-surface font-medium">Intel Core i5 (8th Gen)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-sm p-sm bg-surface-container-low rounded border border-white/5">
+                        <span class="material-symbols-outlined text-primary-fixed-dim text-lg">grid_view</span>
+                        <div>
+                            <span class="text-outline block text-[10px] uppercase">Memory</span>
+                            <span class="text-on-surface font-medium">8GB RAM (Lag-free)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-sm p-sm bg-surface-container-low rounded border border-white/5">
+                        <span class="material-symbols-outlined text-primary-fixed-dim text-lg">storage</span>
+                        <div>
+                            <span class="text-outline block text-[10px] uppercase">Storage</span>
+                            <span class="text-on-surface font-medium">256GB SSD (Superfast)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-sm p-sm bg-surface-container-low rounded border border-white/5">
+                        <span class="material-symbols-outlined text-primary-fixed-dim text-lg">laptop_mac</span>
+                        <div>
+                            <span class="text-outline block text-[10px] uppercase">Build &amp; Design</span>
+                            <span class="text-on-surface font-medium">Ultra Slim Metal Body</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Why Buy Section -->
+                <div class="space-y-xs">
+                    <h4 class="font-label-caps text-label-caps text-primary-fixed-dim uppercase tracking-wider">Classic Computers Guarantee</h4>
+                    <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                        <span class="text-on-surface font-medium">Premium Look &amp; High Performance:</span> Sleek metal finish gives a highly professional look while the 8th Gen i5 + SSD combination ensures your system never slows down. The hub of premium refurbished laptops with quality you can trust.
+                    </p>
+                </div>
+                <div class="pt-sm flex flex-col sm:flex-row gap-md">
+                    <button onclick="window.location.href='product.html?id=flagship-1'" class="flex-1 bg-primary-fixed-dim text-on-primary-fixed py-md font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,243,255,0.5)] rounded text-center font-bold">
+                        VIEW PRODUCT DETAILS
+                    </button>
+                    <button onclick="window.location.href='contact.html'" class="px-lg border border-outline-variant text-on-surface py-md font-label-caps text-label-caps transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded text-center">
+                        REQUEST CALLBACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Card 1: Dell Latitude 5420 -->
+    <div onclick="window.location.href='product.html?id=prod-dell-5420'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Dell Latitude 5420" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./images/dell_latitude_5420_1.jpg"/>
+            <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded">
+                <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">Neat &amp; Clean</span>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">Dell Latitude 5420</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">₹24,000</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Business Laptops</p>
+            <div class="space-y-xs mb-lg font-label-spec text-xs text-on-surface-variant">
+                <div>• Intel Core i5 (11th Gen)</div>
+                <div>• 8GB RAM / 256GB SSD</div>
+                <div>• Solid Silver Body</div>
+                <div>• Good Battery Backup</div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-dell-5420'; event.stopPropagation();" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+
+    <!-- Product Card 2: Gaming -->
+    <div onclick="window.location.href='product.html?id=prod-1'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Gaming Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end gaming laptop with a futuristic, angular design sits on a reflective black glass surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjHjqceMPipfyVjbO8aFlMtiULv0jxfDy2pyWxs24TQfR4IVD4xtSxy8FaHG_lbqEuTt83QMOVXIwh6TOf1Dl__wS7KqYNd7yyjI8G6LQnk09TSjPhrnv8XXz13Qjl5LyPiZXPoyNSa7gosNd_ukoTZorx2KU4Gkv6itjkcM4DsZyl6tJxsYvF4Emi4DhyscSQALFJe3zj0nQsHkx2F6wKVXqMeo50kUYuu-0Wrtlw3RnDlrDUKVpZz0Jv8G5FyoMLrLjp3ILEihE"/>
+            <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded">
+                <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">In Stock</span>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">VALKYRIE-G9</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$2,499.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Gaming Laptops</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">memory</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">RTX 4090 / 32GB RAM</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">developer_board</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">i9-13980HX Processor</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">screenshot</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">17.3" 240Hz QHD Display</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-1'; event.stopPropagation();" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+    <!-- Product Card 2: Business -->
+    <div onclick="window.location.href='product.html?id=prod-2'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Business Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sleek, ultra-thin professional business laptop in brushed titanium finish resting on a minimalist desk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa_mGSNZv4WQ8E9vUQnoSzWSnNtiniOqSivU3jex6RfGxqHFI9RdEZFafzHVJmdy2WxRwffeRmBPKN9JEcQXzxd-uH5VDAmN2GxsI0cVsu-jBszxsOFDqQjnmigDyyEWm1V3Gm0NopQoQ6GK2P7QdpaeFHbHoatnzxXcYZxN8dgYV_ZpPbEuDUSHJHLSFgUUA1O7X723vcVkENSE1wRzdbO_8oxfCKkYffni5F8uFqm-lxFOUA4uxzhn2r2jUnG-vQT5b9eR-od1E"/>
+            <div class="absolute top-sm right-sm bg-background/80 border border-secondary px-sm py-[2px] rounded">
+                <span class="font-label-spec text-[10px] text-secondary uppercase tracking-widest">Enterprise</span>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">ZENITH X1</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$1,850.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Business Laptops</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">shield</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">Enterprise Security Suite</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">battery_full</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">22 Hour Runtime</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">weight</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">1.1kg Carbon Chassis</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-2'; event.stopPropagation();" class="w-full border border-primary-fixed-dim text-primary-fixed-dim py-sm font-label-spec text-label-spec transition-all duration-300 hover:bg-primary-fixed-dim/10 hover:shadow-[0_0_20px_rgba(0,243,255,0.2)] rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+    <!-- Product Card 3: Student -->
+    <div onclick="window.location.href='product.html?id=prod-3'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Student Laptop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, minimalist student laptop with a clean white and silver design shown in a bright, modern learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJxKx4bgxV17NJHfW7wAUtUYfXI2UjmvWKyJ7sv17wCui-_Rzvb6lXcPGc1Jv3vjZf2TS4PlrDm_U-sYVfETlIVMnKY2UUc5iGk0p8A_m82MZjQlvDKHhk8HDe-UNFt63Y5MfuTJQ9c3WmpHNfMf88oZt5rZ6ogTwErAmonU4dfmURBubVLLWcbowv1IiaiAq1Y9OugjIaM7iT_3RGjDu0JhyK3WBit9R90_gw-52GUOtuzMjAQlNMFGtZ2yjGx4M3JGvGbPb7lQ0"/>
+            <div class="absolute top-sm right-sm bg-background/80 border border-outline px-sm py-[2px] rounded">
+                <span class="font-label-spec text-[10px] text-outline uppercase tracking-widest">Education</span>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">NEXUS BOOK</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$999.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Student Laptops</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">keyboard</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">Silent Mechanical Keys</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">cloud</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">1TB Cloud Integration</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">schedule</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">High-Efficiency Chip</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-3'; event.stopPropagation();" class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+    <!-- Product Card 4: Accessories -->
+    <div onclick="window.location.href='product.html?id=prod-4'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Accessories" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro shot of a high-performance mechanical gaming keyboard with semi-transparent keycaps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVdK5V_hF0JlRgockgzpeX4gngwFDFg3nsWiqPyVmw35XRDfLI0UEDPGchM38L4lopAAGI9lI7vSf1gqnoCPxq3szTyWQZbAZ9nzNhWHF72zqGqAAFXhz91fWUEWRUvpkcdXoQqHODcroqBDEDPSnwbyob0bipV-zRqnd3T-CX4RjWDsLB1JgsS30XhX-F6AeyajnkjT89jDhTICd8lNpwej6aoktv0gMSMBWn7OFELPcCC2XO_FUBQXfSOJnWlhKk4m3pQnge5Us"/>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">APEX CORE MK.1</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$199.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Accessories</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">bolt</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">0.1ms Response Time</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">palette</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">ARGB Custom Sync</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">settings</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">Optical Switches</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-4'; event.stopPropagation();" class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+    <!-- Product Card 5: Workstation -->
+    <div onclick="window.location.href='product.html?id=prod-5'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Workstation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A powerful creative workstation laptop featured in a dark, high-tech design studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGuQFKcygLZvQNeKmtHgwyEr0hj6RX0VNjnz0bpDj5AnVwVbCyZGRjgKLkIqJdE9zE6IGimJrGLEX9R2k4DDzu-XKCkrU_h2sgZ9fHWkm1UoV34Qw8Phr3yMXt6fPXSvesDGaTC4teGTOAStaDkOq3wa9I0VC8H7oa6PZvRbdI_SnJmcYO4uRjoWVtsqAAhRNkpcRT7qgz5_BnzfDK3GzAs49AZp9Jun4nMWTn8cmm5GtBxT-pxKcy8vt1S2BtjJZy7VpY-7SHq6Y"/>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">TITAN PRO 16</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$3,200.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Creative Laptops</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">auto_videocam</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">8K Video Encode Ready</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">grid_view</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">64GB DDR5 Memory</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">view_in_ar</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">RT Core Optimized</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-5'; event.stopPropagation();" class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+    <!-- Product Card 6: External Display -->
+    <div onclick="window.location.href='product.html?id=prod-6'" class="glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300">
+        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+            <img alt="Display" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle shot of an ultra-wide curved monitor displaying a starfield and nebula." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqSHJ6Z-zy663HmbjxRVMRsP7gtbmt-5dT51k07FP_4fOas5fo7kyX0kp371EDUtB2NLnXXbgY6HdKNzzziGj6kbGT7sI160IfK5zdKNsudGt4nmtiDH_ogsdMVQ9WcuAsBEIsRxlTrpaXa0-vBex9E6TnnYNvmIenivF_LpNlHMa9DN40BXUMFZuCSewpZCUtqxvVA0lJ7WcbbZ3Sppz_xxyGYDTczK36dJGSx4hGp6UGRvvj7n1ZHVfQLLS_xlm5dGFBehL5Yc"/>
+        </div>
+        <div class="flex-grow">
+            <div class="flex justify-between items-start mb-xs">
+                <h3 class="font-headline-md text-headline-md text-on-surface">HORIZON ULTRA</h3>
+                <span class="font-label-spec text-headline-md text-primary-fixed-dim">$749.00</span>
+            </div>
+            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">Accessories</p>
+            <div class="space-y-xs mb-lg">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">aspect_ratio</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">49" OLED Curved Panel</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">speed</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">0.03ms GTG Speed</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary-fixed-dim text-[18px]">waves</span>
+                    <span class="font-label-spec text-label-spec text-on-surface-variant">100% DCI-P3 Color</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="window.location.href='product.html?id=prod-6'; event.stopPropagation();" class="w-full border border-outline-variant text-on-surface py-sm font-label-spec text-label-spec transition-all duration-300 hover:border-primary-fixed-dim hover:text-primary-fixed-dim rounded font-bold">
+            VIEW DETAILS
+        </button>
+    </div>
+</section>
+
+<!-- Newsletter / Wholesale CTA -->
+<section class="max-w-[1440px] mx-auto px-margin-desktop mb-xl">
+    <div class="glass-card p-xl flex flex-col items-center text-center relative overflow-hidden rounded-xl">
+        <div class="absolute inset-0 bg-primary-container/5 pointer-events-none"></div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">PARTNER NETWORK ACCESS</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-lg leading-relaxed">
+            Wholesale buyers receive exclusive pricing on bulk hardware orders. Register your business terminal for direct API access and priority stock allocation.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-md w-full max-w-lg">
+            <input class="flex-grow bg-surface-container-low border-b border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-label-spec py-md px-sm rounded-l" placeholder="Terminal Email Address" type="email"/>
+            <button onclick="window.location.href='contact.html'" class="bg-primary-fixed-dim text-on-primary-fixed px-lg py-md font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] whitespace-nowrap rounded-r">
+                INITIALIZE ACCESS
+            </button>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-lg mt-xl bg-surface-container-lowest border-t border-outline-variant opacity-80 hover:opacity-100 transition-opacity">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-[1440px] mx-auto">
+        <div class="flex flex-col gap-sm">
+            <span class="font-headline-sm text-headline-sm text-on-surface">CLASSIC COMPUTERS</span>
+            <p class="font-label-spec text-label-spec text-on-surface-variant">© 2024 CLASSIC COMPUTER WHOLESALE. ALL SYSTEMS NOMINAL.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">NAVIGATE</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="index.html">Showroom</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="inventory.html">Inventory</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="about.html">About Us</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">LEGAL</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">Hardware Warranty</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+            <h4 class="font-label-caps text-label-caps text-primary mb-base">RESOURCES</h4>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="#">API Docs</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Partner Portal</a>
+            <a class="font-label-spec text-label-spec text-on-surface-variant hover:text-primary transition-colors" href="admin.html">Admin Portal</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Dynamic Client Inventory Loader -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stored = localStorage.getItem("classic_computers_inventory");
+        if (stored) {
+            try {
+                let inventory = JSON.parse(stored);
+
+
+                const container = document.getElementById("inventory-grid-container");
+                if (!container || inventory.length === 0) return;
+
+                container.innerHTML = ""; // Clear hardcoded
+
+                // Separate Flagship deal if exists
+                const flagshipIndex = inventory.findIndex(p => (p.badge && p.badge.toLowerCase().includes("flagship")) || (p.id && String(p.id).includes("flagship")));
+                let flagshipProd = null;
+                let regularProds = inventory;
+
+                if (flagshipIndex !== -1) {
+                    flagshipProd = inventory[flagshipIndex];
+                    regularProds = inventory.filter((_, idx) => idx !== flagshipIndex);
+                }
+
+                // Render Flagship Showcase
+                if (flagshipProd) {
+                    const flagDiv = document.createElement("div");
+                    flagDiv.className = "lg:col-span-3 glass-card p-lg rounded-xl mb-lg border-primary-fixed-dim/50 shadow-[0_0_30px_rgba(0,243,255,0.15)] overflow-hidden relative group"; flagDiv.innerHTML = `
+                        <div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed px-md py-xs font-label-caps text-label-caps tracking-widest rounded-bl-lg shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+                            ${(flagshipProd.badge || '').toUpperCase()}
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+                            <div class="lg:col-span-6 space-y-sm">
+                                <div class="aspect-[16/10] w-full bg-surface-container rounded-lg overflow-hidden border border-white/10 relative group/img">
+                                    <img id="main-flagship-img-dyn" alt="${flagshipProd.name || ''}" class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" src="${flagshipProd.image || flagshipProd.img || ''}" onerror="this.src='https://via.placeholder.com/600x400'" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                                    <div class="absolute bottom-sm left-sm bg-black/80 px-sm py-xs rounded border border-primary-fixed-dim/30 backdrop-blur-md font-label-spec text-xs text-primary-fixed-dim">
+                                        ${flagshipProd.name || ''} • ${flagshipProd.category || ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 space-y-md">
+                                <div>
+                                    <div class="flex items-center gap-sm mb-xs">
+                                        <span class="px-sm py-xs bg-primary-container/20 text-primary-fixed-dim font-label-spec text-xs rounded border border-primary-fixed-dim/30 uppercase tracking-widest">${flagshipProd.category || ''}</span>
+                                    </div>
+                                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">${flagshipProd.name || ''}</h2>
+                                    <div class="flex items-baseline gap-sm mb-sm">
+                                        <span class="font-headline-lg text-3xl text-primary-fixed-dim font-bold">${flagshipProd.price || ''}</span>
+                                        ${flagshipProd.oldPrice ? `<span class="font-label-spec text-lg text-outline line-through">${flagshipProd.oldPrice}</span>` : ''}
+                                    </div>
+                                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">${flagshipProd.description || ''}</p>
+                                </div>
+                                <div class="p-sm bg-surface-container-low rounded border border-white/5 font-label-spec text-xs text-primary-fixed-dim">
+                                    <span class="text-outline block text-[10px] uppercase">Key Specifications</span>
+                                    ${Array.isArray(flagshipProd.specs) ? flagshipProd.specs.join(" / ") : flagshipProd.specs || ''}
+                                </div>
+                                <div class="pt-sm flex flex-col sm:flex-row gap-md">
+                                    <button onclick="window.location.href='product.html?id=' + String(flagshipProd.id)" class="flex-1 bg-primary-fixed-dim text-on-primary-fixed py-md font-label-caps text-label-caps transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,243,255,0.5)] rounded text-center font-bold">
+                                        VIEW PRODUCT DETAILS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(flagDiv);
+                }
+
+                // Render Regular Products
+                regularProds.forEach(prod => {
+                    const card = document.createElement("div");
+                    card.className = "glass-card p-md flex flex-col h-full group rounded-lg cursor-pointer hover:border-primary-fixed-dim/50 transition-all duration-300";
+                    card.onclick = () => window.location.href = 'product.html?id=' + String(prod.id);
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden mb-md border border-white/5 rounded">
+                            <img alt="${prod.name || ''}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${prod.image || prod.img || ''}" onerror="this.src='https://via.placeholder.com/400x300'"/>
+                            <div class="absolute top-sm right-sm bg-background/80 border border-primary-fixed-dim px-sm py-[2px] rounded">
+                                <span class="font-label-spec text-[10px] text-primary-fixed-dim uppercase tracking-widest">${prod.badge || ''}</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">${prod.name || ''}</h3>
+                                <span class="font-label-spec text-headline-md text-primary-fixed-dim">${prod.price || ''}</span>
+                            </div>
+                            <p class="font-label-spec text-label-spec text-outline mb-md uppercase tracking-tighter">${prod.category || ''}</p>
+                            <div class="space-y-xs mb-lg font-label-spec text-xs text-on-surface-variant">
+                                ${Array.isArray(prod.specs) ? prod.specs.join(" / ") : prod.specs || ''}
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); window.location.href='product.html?id=' + String(prod.id);" class="w-full bg-primary-fixed-dim text-on-primary-fixed py-sm font-label-spec text-label-spec transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] rounded font-bold">
+                            VIEW DETAILS
+                        </button>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (e) {
+                console.error("Error parsing localStorage inventory:", e);
+            }
+        }
+    });
+</script>
+</body>
+</html>
