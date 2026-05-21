@@ -1,0 +1,9 @@
+node_modules/
+design-pro/node_modules/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
